@@ -1,0 +1,42 @@
+# Old documentation URLs -> their new home on https://docs.flowcatalyst.tech
+#
+# The documentation used to be built from docs/ in this repository and served under
+# https://flowcatalyst.tech/docs/. It now lives in its own repository and on its own host.
+# scripts/build-site.sh turns each line into a small redirect page at the old address, so links
+# and bookmarks keep working.
+#
+# Format: <old path under /docs/, without .html>  <new path on docs.flowcatalyst.tech>
+# "index" is /docs/ itself. Blank lines and lines starting with # are ignored.
+
+index                                /
+get-started/quick-start              /start/install-fcdev/
+get-started/first-event              /start/first-event/
+
+concepts/events-and-subscriptions    /concepts/events/
+concepts/dispatch                    /concepts/dispatch-jobs/
+concepts/messaging-and-delivery      /concepts/delivery/
+concepts/applications-and-tenants    /concepts/tenancy/
+concepts/identity-and-access         /concepts/principals/
+concepts/portal-users                /concepts/portal-identity/
+concepts/outbox                      /concepts/outbox/
+concepts/scheduled-jobs              /concepts/scheduled-jobs/
+concepts/functions                   /concepts/functions/
+
+sdks/index                           /sdks/
+sdks/typescript                      /sdks/typescript/
+sdks/laravel                         /sdks/php/
+sdks/java                            /sdks/java/
+sdks/functions                       /sdks/functions/go/
+
+operate/deployment                   /operations/topologies/
+operate/configuration                /operations/configuration/
+operate/router-tuning                /platform/router/
+operate/monitoring                   /operations/monitoring/
+operate/troubleshooting-dispatch     /operations/runbooks/stuck-dispatch-jobs/
+
+reference/api                        /reference/http-api/
+reference/wire-contract              /reference/wire-conventions/
+reference/fcdev                      /reference/fcdev-cli/
+reference/fc-server                  /platform/fc-server/
+
+releases                             /reference/packages/

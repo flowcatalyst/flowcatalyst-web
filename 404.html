@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found - FlowCatalyst</title>
+<meta name="robots" content="noindex">
+<script>
+  // The documentation moved to its own host. An old /docs/ address that has no specific
+  // redirect page lands here: send it to the documentation home instead of a dead end.
+  if (location.pathname.indexOf("/docs/") === 0 || location.pathname === "/docs") {
+    location.replace("https://docs.flowcatalyst.tech/");
+  }
+</script>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #111827; background: #f9fafb; }
+  main { max-width: 36rem; margin: 18vh auto 0; padding: 0 1.5rem; text-align: center; }
+  h1 { font-size: 2rem; margin: 0 0 .75rem; }
+  p { color: #4b5563; line-height: 1.6; }
+  a { color: #2563eb; font-weight: 500; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page not found</h1>
+  <p>That address does not exist on this site.</p>
+  <p><a href="/">FlowCatalyst home</a> &middot; <a href="https://docs.flowcatalyst.tech/">Documentation</a></p>
+</main>
+</body>
+</html>

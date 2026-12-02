@@ -28,11 +28,12 @@
                     <img src="logopack/logo-horizontal-transparent.png" alt="FlowCatalyst" class="h-20">
                 </div>
                 <div class="hidden md:flex items-center space-x-8">
+                    <a href="#why" class="text-white hover:text-blue-300 transition-colors">Why</a>
                     <a href="#features" class="text-white hover:text-blue-300 transition-colors">Features</a>
                     <a href="#getting-started" class="text-white hover:text-blue-300 transition-colors">Getting Started</a>
                     <a href="#architecture" class="text-white hover:text-blue-300 transition-colors">Architecture</a>
                     <a href="#about" class="text-white hover:text-blue-300 transition-colors">About</a>
-                    <a href="docs/" class="text-white hover:text-blue-300 transition-colors">Docs</a>
+                    <a href="https://docs.flowcatalyst.tech/" class="text-white hover:text-blue-300 transition-colors">Docs</a>
                     <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">GitHub</a>
                 </div>
                 <div class="md:hidden">
@@ -46,11 +47,12 @@
             <!-- Mobile menu -->
             <div id="mobile-menu" class="hidden md:hidden pb-4">
                 <div class="flex flex-col space-y-2">
+                    <a href="#why" class="text-white hover:text-blue-300 transition-colors py-2">Why</a>
                     <a href="#features" class="text-white hover:text-blue-300 transition-colors py-2">Features</a>
                     <a href="#getting-started" class="text-white hover:text-blue-300 transition-colors py-2">Getting Started</a>
                     <a href="#architecture" class="text-white hover:text-blue-300 transition-colors py-2">Architecture</a>
                     <a href="#about" class="text-white hover:text-blue-300 transition-colors py-2">About</a>
-                    <a href="docs/" class="text-white hover:text-blue-300 transition-colors py-2">Docs</a>
+                    <a href="https://docs.flowcatalyst.tech/" class="text-white hover:text-blue-300 transition-colors py-2">Docs</a>
                     <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-center mt-2">GitHub</a>
                 </div>
             </div>
@@ -74,10 +76,81 @@
                     <a href="#getting-started" class="bg-primary text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-blue-700 transition-colors">
                         Get Started
                     </a>
-                    <a href="docs/" class="border border-primary text-primary px-8 py-3 rounded-lg text-lg font-medium hover:bg-primary hover:text-white transition-colors">
+                    <a href="https://docs.flowcatalyst.tech/" class="border border-primary text-primary px-8 py-3 rounded-lg text-lg font-medium hover:bg-primary hover:text-white transition-colors">
                         Read the Docs
                     </a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Section -->
+    <section id="why" class="py-20 bg-white border-b scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Every Hand-Off Needs the Same Machinery
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    An order placed in one application has to reach the warehouse, the invoicing system and a partner's API. Each hand-off looks small. Each one quietly needs all of this, and when every application builds it for itself the copies differ and most are incomplete.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">It must not be lost</h3>
+                    <p class="text-gray-600 text-sm mb-3">If the producer crashes just after saving its own data, the event still has to go out.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> the SDK writes the event in your database transaction, and a relay sends it. A crash can delay an event, never lose or invent one.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">It must reach the right consumers</h3>
+                    <p class="text-gray-600 text-sm mb-3">Every system that cares, and only those, without the producer knowing who they are.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> subscriptions bind event types to endpoints. Each match becomes its own delivery with its own status.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Failures must be retried, politely</h3>
+                    <p class="text-gray-600 text-sm mb-3">A consumer that is down or slow needs retrying without being hammered, and without holding up everyone else.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> backoff between attempts, per-consumer pools that cap concurrency and rate, and a visible <code class="bg-white px-1 rounded border">FAILED</code> state instead of a silent drop.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Order matters, but only locally</h3>
+                    <p class="text-gray-600 text-sm mb-3">Events about the same order must arrive in the order they happened.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> first-in, first-out within a message group, in parallel across groups, so one slow consumer does not set the pace for all.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Someone has to be able to see it</h3>
+                    <p class="text-gray-600 text-sm mb-3">Did the warehouse get order 4711? What failed, why, and can we send it again?</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> every event, delivery and attempt is stored and searchable. Operators requeue, cancel or complete from one console.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">It belongs to a customer</h3>
+                    <p class="text-gray-600 text-sm mb-3">All of this has to respect which tenant the data and the users belong to.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> one model of clients, applications and access tiers, shared by messaging and by the built-in identity provider.</p>
+                </div>
+            </div>
+            <div class="mt-12 bg-blue-50 border border-blue-200 rounded-xl p-8">
+                <h3 class="text-xl font-semibold text-gray-900 mb-6">What it deliberately is not</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Not a message broker</h4>
+                        <p class="text-sm text-gray-600">Applications publish and receive over HTTP. For raw high-volume streaming between your own services, use a broker directly.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Not exactly-once</h4>
+                        <p class="text-sm text-gray-600">Delivery is at least once. Every delivery carries a stable id so handlers can be idempotent.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Not a workflow engine</h4>
+                        <p class="text-sm text-gray-600">It routes events and fires schedules. Your applications decide what happens next by reacting to them.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-900 mb-1">Not a schema registry</h4>
+                        <p class="text-sm text-gray-600">Event types can carry JSON schemas as documentation for consumers. Ingest does not validate against them.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10">
+                <a href="https://docs.flowcatalyst.tech/overview/what-is-flowcatalyst/" class="text-primary font-medium hover:underline">What FlowCatalyst is, in full &rarr;</a>
+                <a href="https://docs.flowcatalyst.tech/decisions/" class="text-primary font-medium hover:underline">Why it is built this way: the decision records &rarr;</a>
             </div>
         </div>
     </section>
@@ -210,8 +283,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">SDKs and Transactional Outbox</h3>
-                    <p class="text-gray-600">SDKs for TypeScript, Laravel, Java and Go write events inside your own database transaction, sync your event types, subscriptions and roles from code, and verify webhook signatures.</p>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">SDKs, Outbox and Frameworks</h3>
+                    <p class="text-gray-600">SDKs for TypeScript, Laravel, Java and Go handle events, outbox writes, sync and signatures — plus full <a href="https://docs.flowcatalyst.tech/framework/" class="text-primary font-medium hover:underline">Java 25 and Go application frameworks</a> for building complete multi-tenant services.</p>
                 </div>
                 <!-- Feature 8: Scheduled Jobs -->
                 <div class="bg-white p-8 rounded-xl shadow-sm border">
@@ -387,8 +460,135 @@
         </div>
     </section>
 
+    <!-- In Your Code Section -->
+    <section id="code" class="py-20 bg-white border-t scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Publish in Your Transaction. Receive a Signed Webhook.
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    The producer writes the event next to its own data and commits once. The consumer gets an HTTP request it can verify. Everything between the two is the platform's job.
+                </p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
+                    <div class="flex items-center px-4 py-3 bg-gray-800">
+                        <span class="text-gray-300 text-sm font-medium">1. Publish: the order and its event commit together</span>
+                        <span class="ml-auto text-gray-500 text-xs">TypeScript</span>
+                    </div>
+                    <pre class="p-6 text-sm text-gray-100 overflow-x-auto leading-relaxed"><code>import { Pool } from "pg";
+import {
+  CreateEventDto, OutboxManager, PgOutboxDriver,
+} from "@flowcatalyst/sdk";
+
+const pool = new Pool({ connectionString });
+const driver = new PgOutboxDriver(pool);
+const outbox = new OutboxManager(driver, outboxClientId);
+
+await driver.withTransaction(async (tx) =&gt; {
+  // your business change
+  await tx.query(
+    "UPDATE orders SET status = 'placed' WHERE id = $1",
+    [orderId],
+  );
+
+  // the event, in the same transaction
+  await outbox.createEvent(
+    CreateEventDto
+      .create("orders:sales:order:placed", { orderId })
+      .withMessageGroup(`sales:order:${orderId}`),
+    tx,
+  );
+});</code></pre>
+                </div>
+                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
+                    <div class="flex items-center px-4 py-3 bg-gray-800">
+                        <span class="text-gray-300 text-sm font-medium">2. Receive: verify, handle once, answer</span>
+                        <span class="ml-auto text-gray-500 text-xs">TypeScript</span>
+                    </div>
+                    <pre class="p-6 text-sm text-gray-100 overflow-x-auto leading-relaxed"><code>import { verifyDeliverySignature } from "@flowcatalyst/sdk";
+
+// rawBody: the body exactly as received, before JSON parsing.
+// Throws on a wrong or stale signature.
+verifyDeliverySignature({
+  rawBody,
+  signature: req.headers["x-flowcatalyst-signature"],
+  timestamp: req.headers["x-flowcatalyst-timestamp"],
+  secret: process.env.FLOWCATALYST_SIGNING_SECRET!,
+});
+
+// The job id is the same on every retry:
+// use it to handle a delivery once.
+const jobId = req.headers["x-dispatch-job-id"];
+await reserveStock(jobId, JSON.parse(rawBody.toString()));
+
+// 2xx means delivered. A failure is retried with backoff.
+reply.code(200).send();</code></pre>
+                </div>
+            </div>
+            <p class="text-center text-gray-600 mt-8">
+                The same two steps in Go, Java and PHP (Laravel):
+                <a href="https://docs.flowcatalyst.tech/guides/apps/publish-events/" class="text-primary font-medium hover:underline">publish events with the outbox</a>
+                and
+                <a href="https://docs.flowcatalyst.tech/guides/apps/receive-webhooks/" class="text-primary font-medium hover:underline">receive deliveries and verify signatures</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- Go Framework Section -->
+    <section id="framework" class="py-20 bg-gray-50 border-t scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-5 gap-12 items-start">
+                <div class="lg:col-span-2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                        In Go, the Standard Library Is Almost the Framework
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-4">
+                        Building a new service beside FlowCatalyst? The application framework for Go is thin on purpose. Go already ships an HTTP server, structured logging, JSON, cryptography and a test runner, so the framework uses them directly instead of wrapping them.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-4">
+                        What it adds is the part the standard library has no opinion on: one-transaction use cases with the outbox, tenancy on every request, typed operations that emit OpenAPI, sign-in against the platform, locks and partitioned tables.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Beyond that it needs a PostgreSQL driver, and Redis or S3 drivers only if you choose them. Less to learn, less to audit, nothing locked away. The same contracts are implemented in Java 25, so a Go service and a Java service are interchangeable to the platform.
+                    </p>
+                    <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-block">
+                        The application framework
+                    </a>
+                </div>
+                <div class="lg:col-span-3 grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-gray-200">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1">net/http</div>
+                        <p class="text-sm text-gray-600">Handlers take <code class="bg-gray-100 px-1 rounded">http.ResponseWriter</code> and <code class="bg-gray-100 px-1 rounded">*http.Request</code> and return an error. No web framework and no third-party router.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-gray-200">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1">log/slog</div>
+                        <p class="text-sm text-gray-600">Structured logging is the standard logger. No logging library to choose or configure.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-gray-200">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1">encoding/json</div>
+                        <p class="text-sm text-gray-600">Request and response bodies are decoded and encoded by the standard library.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-gray-200">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1">crypto/*</div>
+                        <p class="text-sm text-gray-600">Sessions, token verification and DPoP proofs are built on the standard crypto packages. No JOSE or OIDC library.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-gray-200">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1">context</div>
+                        <p class="text-sm text-gray-600">Deadlines and cancellation are plain contexts, all the way down to the database.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-gray-200">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1">testing</div>
+                        <p class="text-sm text-gray-600">Tests are ordinary Go tests, run against a real PostgreSQL. No test framework.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Getting Started Section -->
-    <section id="getting-started" class="py-20 bg-gray-50">
+    <section id="getting-started" class="py-20 bg-white border-t">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -432,11 +632,14 @@
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
-                    <a href="docs/get-started/quick-start.html" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                    <a href="https://docs.flowcatalyst.tech/start/install-fcdev/" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
                         Quick Start Guide
                     </a>
-                    <a href="docs/get-started/first-event.html" class="border border-primary text-primary px-6 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors">
+                    <a href="https://docs.flowcatalyst.tech/start/first-event/" class="border border-primary text-primary px-6 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors">
                         Publish Your First Event
+                    </a>
+                    <a href="https://docs.flowcatalyst.tech/framework/" class="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-primary hover:text-primary transition-colors">
+                        Application Frameworks (Java &amp; Go)
                     </a>
                 </div>
             </div>
@@ -444,7 +647,7 @@
     </section>
 
     <!-- Deployment Section -->
-    <section class="py-20 bg-white">
+    <section class="py-20 bg-white border-t">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -484,7 +687,7 @@
                 </div>
             </div>
             <div class="text-center mt-8">
-                <p class="text-gray-500 text-sm">Dispatch queue: the built-in PostgreSQL broker or AWS SQS FIFO. A Dockerfile and an example Docker Compose stack ship in the repository. <a href="docs/operate/deployment.html" class="text-primary font-medium hover:underline">Read the deployment guide.</a></p>
+                <p class="text-gray-500 text-sm">Dispatch queue: the built-in PostgreSQL broker or AWS SQS FIFO. A Dockerfile and an example Docker Compose stack ship in the repository. <a href="https://docs.flowcatalyst.tech/operations/topologies/" class="text-primary font-medium hover:underline">Read the deployment guide.</a></p>
             </div>
         </div>
     </section>
@@ -736,7 +939,8 @@
                     <h4 class="text-lg font-semibold mb-4">Resources</h4>
                     <ul class="space-y-2 text-gray-300">
                         <li><a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="hover:text-white transition-colors">GitHub</a></li>
-                        <li><a href="docs/" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/framework/" class="hover:text-white transition-colors">Application Frameworks</a></li>
                         <li><a href="https://github.com/flowcatalyst/flowcatalyst/releases" target="_blank" class="hover:text-white transition-colors">Releases</a></li>
                         <li><a href="https://github.com/flowcatalyst/flowcatalyst/issues" target="_blank" class="hover:text-white transition-colors">Issues</a></li>
                         <li><a href="mailto:andrew@belac.io" class="hover:text-white transition-colors">Contact</a></li>

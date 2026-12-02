@@ -1,7 +1,8 @@
 name: Deploy site
 
-# Builds docs/ with Jekyll into /docs/ of the published site and puts the landing page
-# (index.html, logopack/) and the custom-domain CNAME beside it, then deploys to GitHub Pages.
+# Publishes the promotional site (index.html, logopack/) to GitHub Pages at https://flowcatalyst.tech,
+# with a redirect page for every old /docs/ address (redirects.txt). The documentation itself is a
+# separate site, https://docs.flowcatalyst.tech, built from the flowcatalyst-docs repository.
 # One-time setup in the repository: Settings > Pages > Build and deployment > Source: GitHub Actions.
 
 on:
@@ -24,23 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Verify docs
-        run: sh docs/verify.sh
-
-      - name: Build docs with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./docs
-          destination: ./_site/docs
-
-      - name: Add landing page, assets and custom domain
-        run: |
-          # The Jekyll action runs in a container and leaves _site/ owned by root.
-          sudo chown -R "$(id -u):$(id -g)" _site
-          cp index.html _site/index.html
-          cp -R logopack _site/logopack
-          cp CNAME _site/CNAME
-          touch _site/.nojekyll
+      - name: Check and assemble the site
+        run: sh scripts/build-site.sh _site
 
       - uses: actions/upload-pages-artifact@v3
 
