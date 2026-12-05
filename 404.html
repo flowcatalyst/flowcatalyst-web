@@ -12,12 +12,18 @@
     location.replace("https://docs.flowcatalyst.tech/");
   }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #111827; background: #f9fafb; }
+  /* The landing page's colours and fonts; the theme follows the system here. */
+  :root { color-scheme: light dark; --bg: #f5f8fb; --fg: #102a43; --body: #334e68; --link: #0967d2; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b1a2a; --fg: #f0f4f8; --body: #c5d2df; --link: #8cc8ff; } }
+  body { margin: 0; font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
   main { max-width: 36rem; margin: 18vh auto 0; padding: 0 1.5rem; text-align: center; }
-  h1 { font-size: 2rem; margin: 0 0 .75rem; }
-  p { color: #4b5563; line-height: 1.6; }
-  a { color: #2563eb; font-weight: 500; }
+  h1 { font-family: "Space Grotesk", "Hanken Grotesk", system-ui, sans-serif; font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 .75rem; }
+  p { color: var(--body); line-height: 1.6; }
+  a { color: var(--link); font-weight: 500; }
 </style>
 </head>
 <body>

@@ -5,39 +5,176 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlowCatalyst - Platform Foundation for Event-Driven Applications</title>
     <meta name="description" content="FlowCatalyst is an open source, multi-tenant event router and webhook delivery platform with a built-in OAuth2/OIDC identity provider, scheduled jobs, functions and SDKs. PostgreSQL is the only required dependency.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- The theme (system, light or dark) is set before the page paints. The look is shared with
+         docs.flowcatalyst.tech: the same fonts, navy and accent. -->
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('fc-theme'); } catch (e) {}
+            var choice = stored === 'light' || stored === 'dark' ? stored : 'auto';
+            var dark = choice === 'dark' || (choice === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+            document.documentElement.dataset.themeChoice = choice;
+        })();
+    </script>
+    <style>
+        /* Colours as RGB triplets, so Tailwind's opacity classes keep working. */
+        :root {
+            color-scheme: light;
+            --fc-surface: 255 255 255;
+            --fc-panel: 245 248 251;
+            --fc-chip: 234 240 246;
+            --fc-line: 221 229 237;
+            --fc-line-strong: 197 210 223;
+            --fc-fg: 16 42 67;
+            --fc-body: 51 78 104;
+            --fc-muted: 84 112 140;
+            --fc-link: 9 103 210;
+            --fc-tint: 232 242 255;
+            --fc-tint-line: 169 205 245;
+            --fc-code: 15 36 57;
+            --fc-code-bar: 22 48 74;
+            --fc-ok: 22 101 52;
+            --fc-warn: 146 64 14;
+        }
+        :root[data-theme='dark'] {
+            color-scheme: dark;
+            --fc-surface: 11 26 42;
+            --fc-panel: 14 34 55;
+            --fc-chip: 22 48 74;
+            --fc-line: 27 58 88;
+            --fc-line-strong: 44 79 115;
+            --fc-fg: 240 244 248;
+            --fc-body: 197 210 223;
+            --fc-muted: 159 179 200;
+            --fc-link: 140 200 255;
+            --fc-tint: 18 54 94;
+            --fc-tint-line: 44 93 146;
+            --fc-code: 8 20 33;
+            --fc-code-bar: 14 34 55;
+            --fc-ok: 134 239 172;
+            --fc-warn: 252 211 77;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', 'Hanken Grotesk', system-ui, sans-serif;
+            letter-spacing: -0.02em;
+        }
+        pre, code {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+        .fc-nav { background-color: #102a43; }
+        .fc-nav a.fc-nav-link { color: #b3c5d7; }
+        .fc-nav a.fc-nav-link:hover { color: #ffffff; }
+        .fc-theme {
+            display: inline-flex;
+            gap: 2px;
+            padding: 3px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .fc-theme button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 30px;
+            border-radius: 6px;
+            color: #b3c5d7;
+        }
+        .fc-theme button:hover { color: #ffffff; }
+        :root[data-theme-choice='auto'] .fc-theme button[data-theme-choice='auto'],
+        :root[data-theme-choice='light'] .fc-theme button[data-theme-choice='light'],
+        :root[data-theme-choice='dark'] .fc-theme button[data-theme-choice='dark'] {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+    </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#2563eb',
-                        secondary: '#64748b'
+        (function () {
+            var v = function (name) { return 'rgb(var(--fc-' + name + ') / <alpha-value>)'; };
+            var wash = function (rgb) { return { 50: 'rgb(' + rgb + ' / 0.08)', 100: 'rgb(' + rgb + ' / 0.15)', 200: 'rgb(' + rgb + ' / 0.35)' }; };
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['"Hanken Grotesk"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+                        },
+                        fontWeight: { bold: '600' },
+                        colors: {
+                            primary: '#0967d2',
+                            secondary: '#54708c',
+                            // The greys are the documentation's navy scale and follow the theme.
+                            gray: {
+                                50: v('panel'), 100: v('chip'), 200: v('line'), 300: '#c5d2df', 400: '#9fb3c8',
+                                500: v('muted'), 600: v('body'), 700: v('body'), 800: v('fg'), 900: v('fg')
+                            },
+                            blue: {
+                                50: v('tint'), 100: v('tint'), 200: v('tint-line'), 300: '#8cc8ff',
+                                600: '#0967d2', 700: '#0552b5', 800: v('link')
+                            },
+                            // Washes that sit on a light or a dark surface alike.
+                            green: wash('34 197 94'),
+                            amber: wash('245 158 11'),
+                            orange: wash('249 115 22'),
+                            purple: wash('168 85 247'),
+                            teal: wash('20 184 166'),
+                            slate: wash('100 116 139'),
+                            rose: wash('244 63 94'),
+                            indigo: wash('99 102 241'),
+                            cyan: wash('6 182 212')
+                        },
+                        backgroundColor: {
+                            white: v('surface'),
+                            // Dark surfaces (code, the footer) stay dark in both themes.
+                            gray: { 600: '#486581', 700: '#334e68', 800: v('code-bar'), 900: v('code') }
+                        },
+                        textColor: {
+                            primary: v('link'),
+                            // Text on the dark surfaces does not follow the theme.
+                            gray: { 100: '#e6edf5', 200: '#d6e0ea' },
+                            blue: { 600: v('link') },
+                            green: { 800: v('ok') },
+                            amber: { 800: v('warn') }
+                        },
+                        borderColor: {
+                            DEFAULT: v('line'),
+                            gray: { 300: v('line-strong'), 700: '#2c4f73' }
+                        }
                     }
                 }
-            }
-        }
+            };
+        })();
     </script>
 </head>
 <body class="bg-white text-gray-900">
     <!-- Navigation -->
-    <nav class="shadow-sm border-b sticky top-0 z-50" style="background-color: #002252;">
+    <nav class="fc-nav sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-1">
                 <div class="flex items-center py-1">
-                    <img src="logopack/logo-horizontal-transparent.png" alt="FlowCatalyst" class="h-20">
+                    <img src="logopack/logo-horizontal-transparent.png" alt="FlowCatalyst" class="h-14">
                 </div>
                 <div class="hidden md:flex items-center space-x-8">
-                    <a href="#why" class="text-white hover:text-blue-300 transition-colors">Why</a>
-                    <a href="#features" class="text-white hover:text-blue-300 transition-colors">Features</a>
-                    <a href="#getting-started" class="text-white hover:text-blue-300 transition-colors">Getting Started</a>
-                    <a href="#architecture" class="text-white hover:text-blue-300 transition-colors">Architecture</a>
-                    <a href="#about" class="text-white hover:text-blue-300 transition-colors">About</a>
-                    <a href="https://docs.flowcatalyst.tech/" class="text-white hover:text-blue-300 transition-colors">Docs</a>
-                    <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">GitHub</a>
+                    <a href="#why" class="fc-nav-link text-sm font-medium transition-colors">Why</a>
+                    <a href="#features" class="fc-nav-link text-sm font-medium transition-colors">Features</a>
+                    <a href="#getting-started" class="fc-nav-link text-sm font-medium transition-colors">Getting Started</a>
+                    <a href="#architecture" class="fc-nav-link text-sm font-medium transition-colors">Architecture</a>
+                    <a href="#about" class="fc-nav-link text-sm font-medium transition-colors">About</a>
+                    <a href="https://docs.flowcatalyst.tech/" class="fc-nav-link text-sm font-medium transition-colors">Docs</a>
+                    <div class="fc-theme" role="group" aria-label="Colour theme">
+                        <button type="button" data-theme-choice="auto" aria-label="Use the system theme" title="Use the system theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.5h-11zM5.5 13.8h5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <button type="button" data-theme-choice="light" aria-label="Use the light theme" title="Use the light theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <button type="button" data-theme-choice="dark" aria-label="Use the dark theme" title="Use the dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                    </div>
+                    <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">GitHub</a>
                 </div>
                 <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-white hover:text-blue-300">
+                    <button id="mobile-menu-btn" class="text-white hover:text-blue-300" aria-label="Menu">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -47,12 +184,17 @@
             <!-- Mobile menu -->
             <div id="mobile-menu" class="hidden md:hidden pb-4">
                 <div class="flex flex-col space-y-2">
-                    <a href="#why" class="text-white hover:text-blue-300 transition-colors py-2">Why</a>
-                    <a href="#features" class="text-white hover:text-blue-300 transition-colors py-2">Features</a>
-                    <a href="#getting-started" class="text-white hover:text-blue-300 transition-colors py-2">Getting Started</a>
-                    <a href="#architecture" class="text-white hover:text-blue-300 transition-colors py-2">Architecture</a>
-                    <a href="#about" class="text-white hover:text-blue-300 transition-colors py-2">About</a>
-                    <a href="https://docs.flowcatalyst.tech/" class="text-white hover:text-blue-300 transition-colors py-2">Docs</a>
+                    <a href="#why" class="fc-nav-link font-medium transition-colors py-2">Why</a>
+                    <a href="#features" class="fc-nav-link font-medium transition-colors py-2">Features</a>
+                    <a href="#getting-started" class="fc-nav-link font-medium transition-colors py-2">Getting Started</a>
+                    <a href="#architecture" class="fc-nav-link font-medium transition-colors py-2">Architecture</a>
+                    <a href="#about" class="fc-nav-link font-medium transition-colors py-2">About</a>
+                    <a href="https://docs.flowcatalyst.tech/" class="fc-nav-link font-medium transition-colors py-2">Docs</a>
+                    <div class="py-2"><div class="fc-theme" role="group" aria-label="Colour theme">
+                            <button type="button" data-theme-choice="auto" aria-label="Use the system theme" title="Use the system theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.5h-11zM5.5 13.8h5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <button type="button" data-theme-choice="light" aria-label="Use the light theme" title="Use the light theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                            <button type="button" data-theme-choice="dark" aria-label="Use the dark theme" title="Use the dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        </div></div>
                     <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-center mt-2">GitHub</a>
                 </div>
             </div>
@@ -60,7 +202,7 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-blue-50 to-indigo-100 py-20">
+    <section class="bg-gray-50 border-b py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <div class="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
@@ -475,7 +617,7 @@
                 <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
                     <div class="flex items-center px-4 py-3 bg-gray-800">
                         <span class="text-gray-300 text-sm font-medium">1. Publish: the order and its event commit together</span>
-                        <span class="ml-auto text-gray-500 text-xs">TypeScript</span>
+                        <span class="ml-auto text-gray-400 text-xs font-mono">TypeScript</span>
                     </div>
                     <pre class="p-6 text-sm text-gray-100 overflow-x-auto leading-relaxed"><code>import { Pool } from "pg";
 import {
@@ -505,7 +647,7 @@ await driver.withTransaction(async (tx) =&gt; {
                 <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
                     <div class="flex items-center px-4 py-3 bg-gray-800">
                         <span class="text-gray-300 text-sm font-medium">2. Receive: verify, handle once, answer</span>
-                        <span class="ml-auto text-gray-500 text-xs">TypeScript</span>
+                        <span class="ml-auto text-gray-400 text-xs font-mono">TypeScript</span>
                     </div>
                     <pre class="p-6 text-sm text-gray-100 overflow-x-auto leading-relaxed"><code>import { verifyDeliverySignature } from "@flowcatalyst/sdk";
 
@@ -953,8 +1095,34 @@ reply.code(200).send();</code></pre>
         </div>
     </footer>
 
-    <!-- Mobile Menu Script -->
+    <!-- Theme switch, mobile menu -->
     <script>
+        (function () {
+            var root = document.documentElement;
+            var system = matchMedia('(prefers-color-scheme: dark)');
+            function apply(choice) {
+                root.dataset.themeChoice = choice;
+                root.dataset.theme = choice === 'dark' || (choice === 'auto' && system.matches) ? 'dark' : 'light';
+                document.querySelectorAll('.fc-theme button').forEach(function (b) {
+                    b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice));
+                });
+            }
+            document.querySelectorAll('.fc-theme button').forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var choice = b.dataset.themeChoice;
+                    try {
+                        if (choice === 'auto') localStorage.removeItem('fc-theme');
+                        else localStorage.setItem('fc-theme', choice);
+                    } catch (e) {}
+                    apply(choice);
+                });
+            });
+            system.addEventListener('change', function () {
+                if (root.dataset.themeChoice === 'auto') apply('auto');
+            });
+            apply(root.dataset.themeChoice || 'auto');
+        })();
+
         document.getElementById('mobile-menu-btn').addEventListener('click', function() {
             const mobileMenu = document.getElementById('mobile-menu');
             mobileMenu.classList.toggle('hidden');
