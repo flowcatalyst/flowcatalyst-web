@@ -426,7 +426,7 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">SDKs, Outbox and Frameworks</h3>
-                    <p class="text-gray-600">SDKs for TypeScript, Laravel, Java and Go handle events, outbox writes, sync and signatures — plus full <a href="https://docs.flowcatalyst.tech/framework/" class="text-primary font-medium hover:underline">Java 25 and Go application frameworks</a> for building complete multi-tenant services.</p>
+                    <p class="text-gray-600">SDKs for TypeScript, Laravel, Java and Go handle events, outbox writes, sync and signatures — plus <a href="https://docs.flowcatalyst.tech/framework/" class="text-primary font-medium hover:underline">Go, Java 25 and Rust application frameworks</a> for building complete multi-tenant services.</p>
                 </div>
                 <!-- Feature 8: Scheduled Jobs -->
                 <div class="bg-white p-8 rounded-xl shadow-sm border">
@@ -693,7 +693,7 @@ reply.code(200).send();</code></pre>
                         What it adds is the part the standard library has no opinion on: one-transaction use cases with the outbox, tenancy on every request, typed operations that emit OpenAPI, sign-in against the platform, locks and partitioned tables.
                     </p>
                     <p class="text-gray-600 mb-6">
-                        Beyond that it needs a PostgreSQL driver, and Redis or S3 drivers only if you choose them. Less to learn, less to audit, nothing locked away. The same contracts are implemented in Java 25, so a Go service and a Java service are interchangeable to the platform.
+                        Beyond that it needs a PostgreSQL driver, and Redis or S3 drivers only if you choose them. Less to learn, less to audit, nothing locked away. The same contracts are implemented in Go, Java 25 and Rust as equal peers (Go has the most use internally), so services in any of them are interchangeable to the platform.
                     </p>
                     <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-block">
                         The application framework
@@ -781,7 +781,7 @@ reply.code(200).send();</code></pre>
                         Publish Your First Event
                     </a>
                     <a href="https://docs.flowcatalyst.tech/framework/" class="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-primary hover:text-primary transition-colors">
-                        Application Frameworks (Java &amp; Go)
+                        Application Frameworks (Go, Java &amp; Rust)
                     </a>
                 </div>
             </div>
