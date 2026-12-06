@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlowCatalyst - Platform Foundation for Event-Driven Applications</title>
-    <meta name="description" content="FlowCatalyst is an open source, multi-tenant event router and webhook delivery platform with a built-in OAuth2/OIDC identity provider, scheduled jobs, functions and SDKs. PostgreSQL is the only required dependency.">
+    <title>FlowCatalyst - The Platform Foundation for Multi-Tenant Business Applications</title>
+    <meta name="description" content="FlowCatalyst is an open source, self-hosted platform for multi-tenant, event-driven business applications: reliable event routing and signed webhooks, OAuth2/OIDC identity, serverless functions, data ingestion, scheduled jobs, real-time push, feature flags, and Go/Java/Rust application frameworks on PostgreSQL.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -202,17 +202,20 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="bg-gray-50 border-b py-20">
+    <section class="bg-gray-50 border-b py-16 md:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <div class="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
-                    Open source &middot; Apache 2.0
+                    Open source &middot; Apache 2.0 &middot; PostgreSQL only
                 </div>
-                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-                    Platform for Business Orientated<br>Event-Driven Applications
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                    The Platform Foundation for<br>Multi-Tenant Business Applications
                 </h1>
-                <p class="text-xl md:text-2xl text-gray-600 mb-8 max-w-4xl mx-auto">
-                    FlowCatalyst is a multi-tenant event router and webhook delivery platform. Your applications publish a business event once. FlowCatalyst matches it to subscriptions, delivers it as a signed webhook, retries failures, rate-limits and orders deliveries, and gives operators one console to watch and intervene. Around that core it provides the identity your applications share: an OAuth2/OIDC provider with federated login, roles and permissions, and service accounts.
+                <p class="text-xl md:text-2xl text-gray-600 mb-5 max-w-4xl mx-auto leading-relaxed">
+                    Stop stitching together separate auth servers, webhook routers, job schedulers, data ingestors, feature flags, and admin consoles.
+                </p>
+                <p class="text-lg text-gray-600 mb-9 max-w-4xl mx-auto leading-relaxed">
+                    FlowCatalyst brings reliable event-driven messaging, OAuth2/OIDC identity, serverless functions, data ingestion, real-time push, configuration, and operator tooling into one cohesive, self-hosted platform &mdash; unified by one model of tenants, applications, and permissions, running from a single binary on PostgreSQL, and paired with application frameworks and idiomatic SDKs.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
                     <a href="#getting-started" class="bg-primary text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-blue-700 transition-colors">
@@ -223,6 +226,106 @@
                     </a>
                 </div>
             </div>
+
+            <!-- Capabilities Highlight Block -->
+            <div class="mt-14 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl overflow-hidden text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-6 sm:px-8 py-4 bg-gray-800 border-b border-gray-700">
+                    <span class="text-xs font-mono uppercase tracking-wider text-blue-300 font-semibold">Everything built into one cohesive platform</span>
+                    <span class="text-xs font-mono text-gray-400">Single binary &middot; Multi-tenant by default &middot; One audit trail</span>
+                </div>
+                <div class="p-6 sm:p-8 lg:p-10 grid md:grid-cols-2 gap-x-10 gap-y-6">
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Reliable Event Routing &amp; Signed Webhooks</h2>
+                            <p class="text-sm text-gray-300 mt-1">Transactional outbox, subscription fan-out, per-group FIFO ordering, per-pool rate and concurrency limits, backoff retries, and HMAC-SHA256 delivery.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Built-in OAuth2 / OIDC Identity &amp; Tenancy</h2>
+                            <p class="text-sm text-gray-300 mt-1">Federated SSO (Entra, Google, OIDC), passkeys and 2FA, service accounts, delegated RBAC, plus Customer Portal and Field-Worker PIN/device identity.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Application Frameworks &amp; SDKs</h2>
+                            <p class="text-sm text-gray-300 mt-1">Full Go, Java 25, and Rust application frameworks with shared server-rendered and Vue UI kits, plus idiomatic SDKs for Go, Java, TypeScript, PHP (Laravel), and Rust.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Operator Console, Audit &amp; AI-Ready MCP</h2>
+                            <p class="text-sm text-gray-300 mt-1">Searchable events, dispatch jobs, and attempts with one-click requeue/cancel, full audit logs, Prometheus metrics, and a read-only MCP server.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Serverless Functions</h2>
+                            <p class="text-sm text-gray-300 mt-1">Versioned WebAssembly, JavaScript, and JVM functions triggered by events, schedules, or HTTP &mdash; deployed and scaled without extra servers.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Data Ingestion (Apache Camel)</h2>
+                            <p class="text-sm text-gray-300 mt-1">Pull or receive data from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP pushes, split payloads, and route straight into events or dispatch jobs.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Scheduled Jobs (HA Cron)</h2>
+                            <p class="text-sm text-gray-300 mt-1">Six-field cron schedules with leader locking so exactly one instance fires each tick, signed deliveries, manual runs, and full execution logs.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Real-Time Push Gateway (SSE)</h2>
+                            <p class="text-sm text-gray-300 mt-1">Stream live signals to browsers, web apps, and field devices over Server-Sent Events with per-application topic rules and short-lived tickets.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Feature Flags, Config &amp; Encrypted Secrets</h2>
+                            <p class="text-sm text-gray-300 mt-1">Strictly typed BOOL and ENUM flags with targeting, percentage rollouts, and kill switches, alongside global/per-client config and audited secret reveals.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-semibold text-white">Mobile App Updates (Expo OTA)</h2>
+                            <p class="text-sm text-gray-300 mt-1">Signed over-the-air updates, staged rollouts, instant rollbacks, and direct install links for sideloaded Android builds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -230,63 +333,62 @@
     <section id="why" class="py-20 bg-white border-b scroll-mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
+                <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-3">
+                    Why event-driven at the core
+                </div>
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    Every Hand-Off Needs the Same Machinery
+                    Events Bring Order to Chaos.<br class="hidden sm:inline"> Every Hand-Off Needs the Same Machinery.
                 </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    An order placed in one application has to reach the warehouse, the invoicing system and a partner's API. Each hand-off looks small. Each one quietly needs all of this, and when every application builds it for itself the copies differ and most are incomplete.
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                    Real business platforms grow into multiple services, customer portals, background workers, and partner integrations. Point-to-point HTTP calls turn that growth into brittle chains where one slow dependency stalls everything. Business events give multi-service systems a clear, decoupled backbone &mdash; and every hand-off quietly needs the same machinery. When each service builds it alone, the copies diverge and most are incomplete.
                 </p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">It must not be lost</h3>
-                    <p class="text-gray-600 text-sm mb-3">If the producer crashes just after saving its own data, the event still has to go out.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> the SDK writes the event in your database transaction, and a relay sends it. A crash can delay an event, never lose or invent one.</p>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Services stay decoupled</h3>
+                    <p class="text-gray-600 text-sm mb-3">An order placed in one service may need to reach the warehouse, invoicing, analytics, and a partner API &mdash; without the producer knowing any of them.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> publish once; subscriptions bind event types to endpoints. Add a new service by subscribing, with each delivery tracked on its own.</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">It must reach the right consumers</h3>
-                    <p class="text-gray-600 text-sm mb-3">Every system that cares, and only those, without the producer knowing who they are.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> subscriptions bind event types to endpoints. Each match becomes its own delivery with its own status.</p>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Back-pressure and polite retries</h3>
+                    <p class="text-gray-600 text-sm mb-3">A traffic spike or a slow downstream service must not overwhelm a consumer, trigger cascading failures, or starve healthy services.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> per-consumer dispatch pools cap concurrency and rate, deferring excess work when full instead of dropping it, paired with backoff retries, circuit breakers, and a visible <code class="bg-white px-1 rounded border">FAILED</code> state.</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Failures must be retried, politely</h3>
-                    <p class="text-gray-600 text-sm mb-3">A consumer that is down or slow needs retrying without being hammered, and without holding up everyone else.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> backoff between attempts, per-consumer pools that cap concurrency and rate, and a visible <code class="bg-white px-1 rounded border">FAILED</code> state instead of a silent drop.</p>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Order without a global bottleneck</h3>
+                    <p class="text-gray-600 text-sm mb-3">Events about the same order must arrive in sequence, but unrelated orders should never wait behind one slow consumer.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> first-in, first-out within a message group, in parallel across groups, with head-of-line deferral so one slow group never sets the pace for all.</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Order matters, but only locally</h3>
-                    <p class="text-gray-600 text-sm mb-3">Events about the same order must arrive in the order they happened.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> first-in, first-out within a message group, in parallel across groups, so one slow consumer does not set the pace for all.</p>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Delivered once, never lost</h3>
+                    <p class="text-gray-600 text-sm mb-3">If a service crashes just after saving its own data, the event still has to go out &mdash; and never run twice at the same time.</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> writes the event in your database transaction and locks every in-flight job for once-and-only-once delivery, while letting you replay events to new subscribers or intentionally resend jobs when needed.</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
                     <h3 class="text-lg font-semibold text-gray-900 mb-2">Someone has to be able to see it</h3>
-                    <p class="text-gray-600 text-sm mb-3">Did the warehouse get order 4711? What failed, why, and can we send it again?</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> every event, delivery and attempt is stored and searchable. Operators requeue, cancel or complete from one console.</p>
+                    <p class="text-gray-600 text-sm mb-3">Did the warehouse get order 4711? What failed, why, and can we send it again without writing a one-off script?</p>
+                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> every event, delivery and attempt is stored and searchable. Operators inspect, requeue, cancel or complete from one console.</p>
                 </div>
                 <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
                     <h3 class="text-lg font-semibold text-gray-900 mb-2">It belongs to a customer</h3>
-                    <p class="text-gray-600 text-sm mb-3">All of this has to respect which tenant the data and the users belong to.</p>
+                    <p class="text-gray-600 text-sm mb-3">All of this has to respect which tenant the data, the integrations, and the users belong to.</p>
                     <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> one model of clients, applications and access tiers, shared by messaging and by the built-in identity provider.</p>
                 </div>
             </div>
             <div class="mt-12 bg-blue-50 border border-blue-200 rounded-xl p-8">
                 <h3 class="text-xl font-semibold text-gray-900 mb-6">What it deliberately is not</h3>
-                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="grid md:grid-cols-3 gap-6">
                     <div>
                         <h4 class="font-semibold text-gray-900 mb-1">Not a message broker</h4>
                         <p class="text-sm text-gray-600">Applications publish and receive over HTTP. For raw high-volume streaming between your own services, use a broker directly.</p>
                     </div>
                     <div>
-                        <h4 class="font-semibold text-gray-900 mb-1">Not exactly-once</h4>
-                        <p class="text-sm text-gray-600">Delivery is at least once. Every delivery carries a stable id so handlers can be idempotent.</p>
-                    </div>
-                    <div>
                         <h4 class="font-semibold text-gray-900 mb-1">Not a workflow engine</h4>
-                        <p class="text-sm text-gray-600">It routes events and fires schedules. Your applications decide what happens next by reacting to them.</p>
+                        <p class="text-sm text-gray-600">It routes events and fires schedules rather than executing workflow graphs. For complex multi-step processes, orchestrate via process managers subscribing to events.</p>
                     </div>
                     <div>
-                        <h4 class="font-semibold text-gray-900 mb-1">Not a schema registry</h4>
-                        <p class="text-sm text-gray-600">Event types can carry JSON schemas as documentation for consumers. Ingest does not validate against them.</p>
+                        <h4 class="font-semibold text-gray-900 mb-1">Not schema-enforced at ingest</h4>
+                        <p class="text-sm text-gray-600">Event types register versioned JSON schemas for discovery, documentation, and tooling, without blocking or rejecting events at ingest.</p>
                     </div>
                 </div>
             </div>
@@ -305,7 +407,7 @@
                     One Binary. Everything Included.
                 </h2>
                 <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                    No Kafka. No Zookeeper. No separate identity service. PostgreSQL is the only required dependency: the dispatch queue runs on it by default, or on AWS SQS FIFO. <code class="bg-gray-100 px-1 rounded">fcdev</code> runs everything locally in one process with an embedded PostgreSQL, and <code class="bg-gray-100 px-1 rounded">fc-server</code> runs the same subsystems in production.
+                    No external broker to cluster. No separate identity server to wire up. PostgreSQL is the only required dependency: the dispatch queue runs on it by default, or on AWS SQS FIFO. <code class="bg-gray-100 px-1 rounded">fcdev</code> runs everything locally in one process with an embedded PostgreSQL, and <code class="bg-gray-100 px-1 rounded">fc-server</code> runs the same subsystems in production.
                 </p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -335,7 +437,23 @@
                 </div>
                 <div class="bg-gray-50 p-4 rounded-lg">
                     <div class="text-primary font-semibold">Functions Runner</div>
-                    <div class="text-sm text-gray-500">WebAssembly sandbox</div>
+                    <div class="text-sm text-gray-500">Wasm, JS and JVM runtimes</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-primary font-semibold">Data Ingestion</div>
+                    <div class="text-sm text-gray-500">SFTP, S3, queues, APIs &amp; HTTP</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-primary font-semibold">Push Gateway</div>
+                    <div class="text-sm text-gray-500">Live SSE to browsers &amp; devices</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-primary font-semibold">Flags &amp; Config</div>
+                    <div class="text-sm text-gray-500">Typed flags &amp; encrypted secrets</div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <div class="text-primary font-semibold">App Updates</div>
+                    <div class="text-sm text-gray-500">Signed Expo OTA &amp; binaries</div>
                 </div>
                 <div class="bg-gray-50 p-4 rounded-lg">
                     <div class="text-primary font-semibold">MCP Server</div>
@@ -352,8 +470,8 @@
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                     Everything You Need to Build
                 </h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    A complete platform foundation with identity, events, and operations built in.
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    A complete platform foundation with identity, events, ingestion, functions, and operations built in.
                 </p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -385,7 +503,7 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Built-in OIDC Provider</h3>
-                    <p class="text-gray-600">A full OAuth2/OIDC provider with federation to Microsoft Entra, Google, or any standards-compliant OIDC provider. Passkeys, two-factor authentication, and service accounts with the client credentials grant.</p>
+                    <p class="text-gray-600">A full OAuth2/OIDC provider with federation to Microsoft Entra, Google, or any OIDC IdP, passkeys, 2FA, service accounts, plus dedicated Customer Portal and Field-Worker PIN/device identity.</p>
                 </div>
                 <!-- Feature 4: Control Plane -->
                 <div class="bg-white p-8 rounded-xl shadow-sm border">
@@ -405,7 +523,7 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Reliable Event Delivery</h3>
-                    <p class="text-gray-600">At-least-once delivery with ordering within a message group, automatic retries with backoff, dispatch pools that cap concurrency and rate, and HMAC-SHA256 signed webhooks.</p>
+                    <p class="text-gray-600">Once-and-only-once delivery with in-flight locking and automatic retries on unacknowledged failures, per-group ordering, dispatch pools for concurrency and rate limits, and HMAC-SHA256 signed webhooks. Replay events to new subscribers or intentionally resend dispatch jobs whenever needed.</p>
                 </div>
                 <!-- Feature 6: Observability -->
                 <div class="bg-white p-8 rounded-xl shadow-sm border">
@@ -425,8 +543,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">SDKs, Outbox and Frameworks</h3>
-                    <p class="text-gray-600">SDKs for TypeScript, Laravel, Java and Go handle events, outbox writes, sync and signatures — plus <a href="https://docs.flowcatalyst.tech/framework/" class="text-primary font-medium hover:underline">Go, Java 25 and Rust application frameworks</a> for building complete multi-tenant services.</p>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Application Frameworks, Outbox &amp; SDKs</h3>
+                    <p class="text-gray-600"><a href="https://docs.flowcatalyst.tech/framework/" class="text-primary font-medium hover:underline">Go, Java 25 and Rust application frameworks</a> for building complete multi-tenant services — plus SDKs for Go, Java, TypeScript, PHP (Laravel) and Rust handling events, outbox writes, sync and signatures.</p>
                 </div>
                 <!-- Feature 8: Scheduled Jobs -->
                 <div class="bg-white p-8 rounded-xl shadow-sm border">
@@ -446,7 +564,37 @@
                         </svg>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-4">Functions</h3>
-                    <p class="text-gray-600">Small programs in Go, Rust or TypeScript that the platform stores, versions and runs in a WebAssembly sandbox, wired to events, schedules and HTTP with no server of yours to run.</p>
+                    <p class="text-gray-600">Small programs in Go, Rust, TypeScript, or Java that the platform stores, versions, and runs in WebAssembly, JavaScript, or JVM sandboxes &mdash; wired to events, schedules, and HTTP with no server of yours to run.</p>
+                </div>
+                <!-- Feature 10: Data Ingestion -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Data Ingestion</h3>
+                    <p class="text-gray-600">Bring external data into your event pipeline from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP pushes via the Apache Camel ingestor runtime, with leases, payload splitting, and failure pacing.</p>
+                </div>
+                <!-- Feature 11: Feature Flags, Config & Secrets -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Feature Flags, Config &amp; Secrets</h3>
+                    <p class="text-gray-600">Strictly typed BOOL and ENUM feature flags with targeting rules, percentage rollouts, and kill switches, alongside global or per-client configuration and encrypted secrets with audited reveals.</p>
+                </div>
+                <!-- Feature 12: Real-Time Push & App Updates -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Real-Time Push &amp; App Updates</h3>
+                    <p class="text-gray-600">Stream live signals to browsers and field devices over SSE with per-application topic rules and tickets, and ship signed over-the-air Expo updates and Android binaries with staged rollouts.</p>
                 </div>
             </div>
         </div>
@@ -1013,7 +1161,7 @@ reply.code(200).send();</code></pre>
                         </svg>
                     </div>
                     <h3 class="font-semibold text-gray-900 mb-2">Event-Driven Architecture</h3>
-                    <p class="text-sm text-gray-600">At-least-once delivery with ordering within a message group</p>
+                    <p class="text-sm text-gray-600">Once-and-only-once delivery with per-group ordering, back-pressure, and intentional replay</p>
                 </div>
             </div>
         </div>
