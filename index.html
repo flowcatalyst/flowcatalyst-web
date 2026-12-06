@@ -206,7 +206,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center">
                 <div class="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
-                    Open source &middot; Apache 2.0 &middot; PostgreSQL only
+                    Open source &middot; Apache 2.0 &middot; Self-hosted
                 </div>
                 <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
                     The Platform Foundation for<br>Multi-Tenant Business Applications
@@ -248,8 +248,8 @@
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-base font-semibold text-white">Built-in OAuth2 / OIDC Identity &amp; Tenancy</h2>
-                            <p class="text-sm text-gray-300 mt-1">Federated SSO (Entra, Google, OIDC), passkeys and 2FA, service accounts, delegated RBAC, plus Customer Portal and Field-Worker PIN/device identity.</p>
+                            <h2 class="text-base font-semibold text-white">Domain-Aware OAuth2 / OIDC Identity</h2>
+                            <p class="text-sm text-gray-300 mt-1">Integrated with clients, apps, roles, and permissions &mdash; plus SSO federation (Entra, Google, OIDC), passkeys, 2FA, service accounts, Customer Portal, and Field-Worker identity.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -502,8 +502,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Built-in OIDC Provider</h3>
-                    <p class="text-gray-600">A full OAuth2/OIDC provider with federation to Microsoft Entra, Google, or any OIDC IdP, passkeys, 2FA, service accounts, plus dedicated Customer Portal and Field-Worker PIN/device identity.</p>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Domain-Aware OIDC Provider</h3>
+                    <p class="text-gray-600">An integrated OAuth2/OIDC provider that natively understands your clients, applications, roles, and permissions &mdash; not a generic auth server bolted on. Supports Entra/Google/OIDC federation, passkeys, 2FA, service accounts, Customer Portal, and Field-Worker identity.</p>
                 </div>
                 <!-- Feature 4: Control Plane -->
                 <div class="bg-white p-8 rounded-xl shadow-sm border">
@@ -606,10 +606,10 @@
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
                     <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                        Identity Built In
+                        Identity Built In &mdash; Not Bolted On
                     </h2>
                     <p class="text-lg text-gray-600 mb-8">
-                        FlowCatalyst is a full OAuth2/OIDC provider. Your applications never store credentials or run login screens, and you do not need a separate Keycloak or Auth0 deployment.
+                        Unlike a standalone, domain-agnostic IdP such as Keycloak or Auth0, FlowCatalyst's OAuth2/OIDC provider natively knows your clients, application entitlements, roles, and permissions. Tokens arrive already scoped to the right tenants and apps, with no login hooks, claim-sync glue, or separate credential stores.
                     </p>
                     <ul class="space-y-4">
                         <li class="flex items-start">
@@ -1170,7 +1170,7 @@ reply.code(200).send();</code></pre>
                         </svg>
                     </div>
                     <h3 class="font-semibold text-gray-900 mb-2">Small Teams &amp; AI-Assisted Engineering</h3>
-                    <p class="text-sm text-gray-600">Lean teams &mdash; and coding agents &mdash; building cohesive services fast with one standard pattern, built-in MCP inspection, and PostgreSQL alone</p>
+                    <p class="text-sm text-gray-600">Lean teams &mdash; and coding agents &mdash; building cohesive services fast with one standard pattern, built-in MCP inspection, and a single-binary platform</p>
                 </div>
             </div>
         </div>
