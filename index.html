@@ -407,7 +407,7 @@
                     One Binary. Everything Included.
                 </h2>
                 <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                    No external broker to cluster. No separate identity server to wire up. PostgreSQL is the only required dependency: the dispatch queue runs on it by default, or on AWS SQS FIFO. <code class="bg-gray-100 px-1 rounded">fcdev</code> runs everything locally in one process with an embedded PostgreSQL, and <code class="bg-gray-100 px-1 rounded">fc-server</code> runs the same subsystems in production.
+                    No external broker to cluster. No separate identity server to wire up. PostgreSQL is the only required dependency: the dispatch queue runs on it by default, or on AWS SQS FIFO or NATS JetStream. <code class="bg-gray-100 px-1 rounded">fcdev</code> runs everything locally in one process with an embedded PostgreSQL, and <code class="bg-gray-100 px-1 rounded">fc-server</code> runs the same subsystems in production.
                 </p>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -844,14 +844,23 @@ reply.code(200).send();</code></pre>
                         Building a new service beside FlowCatalyst? The application framework for Go is thin on purpose. Go already ships an HTTP server, structured logging, JSON, cryptography and a test runner, so the framework uses them directly instead of wrapping them.
                     </p>
                     <p class="text-lg text-gray-600 mb-4">
-                        What it adds is the part the standard library has no opinion on: one-transaction use cases with the outbox, tenancy on every request, typed operations that emit OpenAPI, sign-in against the platform, locks and partitioned tables.
+                        What it adds is the part the standard library has no opinion on: <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, one-transaction use cases with the outbox, tenancy on every request, typed operations that emit OpenAPI and MCP tools, long-running operations, field-level encryption and erasure, sign-in against the platform, locks, partitioned tables, and shared server-rendered and Vue UI kits.
                     </p>
                     <p class="text-gray-600 mb-6">
-                        Beyond that it needs a PostgreSQL driver, and Redis or S3 drivers only if you choose them. Less to learn, less to audit, nothing locked away. The same contracts are implemented in Go, Java 25 and Rust as equal peers (Go has the most use internally), so services in any of them are interchangeable to the platform.
+                        Beyond that it needs a PostgreSQL driver, and Redis or S3 drivers only if you choose them. Less to learn, less to audit, nothing locked away. The same contracts and capability set are implemented across Go, Java 25 and Rust as equal peers (Go has the most use internally), so services in any of them are interchangeable to the platform.
                     </p>
-                    <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-block">
-                        The application framework
-                    </a>
+                    <div class="flex flex-wrap items-center gap-3 mb-4">
+                        <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-5 py-2.5 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-block">
+                            Framework Docs
+                        </a>
+                        <a href="https://github.com/flowcatalyst/framework" target="_blank" class="border border-primary text-primary px-5 py-2.5 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors inline-block">
+                            Framework on GitHub
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                        <a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="text-primary font-medium hover:underline">UI Kit Component Gallery &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/framework/status/" class="text-primary font-medium hover:underline">Framework Status Matrix &rarr;</a>
+                    </div>
                 </div>
                 <div class="lg:col-span-3 grid sm:grid-cols-2 gap-4">
                     <div class="bg-white p-5 rounded-xl border border-gray-200">
@@ -918,11 +927,11 @@ reply.code(200).send();</code></pre>
                         <div class="text-gray-300 space-y-1 ml-2">
                             <div><span class="text-green-400">&#10003;</span> Platform API and web console</div>
                             <div><span class="text-green-400">&#10003;</span> OAuth2/OIDC provider</div>
-                            <div><span class="text-green-400">&#10003;</span> Stream processor</div>
-                            <div><span class="text-green-400">&#10003;</span> Dispatch scheduler</div>
-                            <div><span class="text-green-400">&#10003;</span> Router</div>
-                            <div><span class="text-green-400">&#10003;</span> Scheduled jobs</div>
-                            <div><span class="text-green-400">&#10003;</span> Function runner</div>
+                            <div><span class="text-green-400">&#10003;</span> Stream processor &amp; dispatch scheduler</div>
+                            <div><span class="text-green-400">&#10003;</span> Outbox processor &amp; router</div>
+                            <div><span class="text-green-400">&#10003;</span> Scheduled jobs &amp; function runner</div>
+                            <div><span class="text-green-400">&#10003;</span> Push gateway (SSE)</div>
+                            <div><span class="text-green-400">&#10003;</span> Read-only MCP server</div>
                             <div><span class="text-green-400">&#10003;</span> Embedded PostgreSQL</div>
                         </div>
                     </div>
@@ -970,7 +979,7 @@ reply.code(200).send();</code></pre>
                         </svg>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-2">Split Tiers</h3>
-                    <p class="text-gray-600 text-sm">Run the API, workers, router and function runner as separate instances of the same image, and scale each on its own</p>
+                    <p class="text-gray-600 text-sm">Run the API, workers, router, push gateway and function runner as separate instances of the same image, and scale each on its own</p>
                 </div>
                 <div class="bg-orange-50 p-8 rounded-xl border border-orange-200 text-center">
                     <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -979,11 +988,11 @@ reply.code(200).send();</code></pre>
                         </svg>
                     </div>
                     <h3 class="text-xl font-semibold text-gray-900 mb-2">High Availability</h3>
-                    <p class="text-gray-600 text-sm">Run two or more instances with Redis leader election, and move the dispatch queue to AWS SQS FIFO when you want it off the database</p>
+                    <p class="text-gray-600 text-sm">Run two or more instances with Redis leader election, and move the dispatch queue to AWS SQS FIFO or NATS JetStream when you want it off the database</p>
                 </div>
             </div>
             <div class="text-center mt-8">
-                <p class="text-gray-500 text-sm">Dispatch queue: the built-in PostgreSQL broker or AWS SQS FIFO. A Dockerfile and an example Docker Compose stack ship in the repository. <a href="https://docs.flowcatalyst.tech/operations/topologies/" class="text-primary font-medium hover:underline">Read the deployment guide.</a></p>
+                <p class="text-gray-500 text-sm">Dispatch queue: the built-in PostgreSQL broker, AWS SQS FIFO, or NATS JetStream. Multi-arch container images are published at <code class="bg-gray-100 px-1 rounded">ghcr.io/flowcatalyst/fc-server</code> alongside a Dockerfile and example Docker Compose stack in the repository. <a href="https://docs.flowcatalyst.tech/operations/topologies/" class="text-primary font-medium hover:underline">Read the deployment guide.</a></p>
             </div>
         </div>
     </section>
@@ -1017,7 +1026,7 @@ reply.code(200).send();</code></pre>
                     <span class="bg-gray-100 text-gray-800 px-3 py-2 rounded">Your endpoint</span>
                 </div>
                 <p class="text-sm text-gray-600 text-center mt-4 max-w-4xl mx-auto">
-                    Your application publishes an event, usually through the SDK's transactional outbox. The stream processor creates one dispatch job for each matching subscription, the scheduler queues it on PostgreSQL or SQS FIFO, and the router applies each pool's concurrency, rate limit and ordering before the platform signs and delivers the webhook. All state lives in PostgreSQL.
+                    Your application publishes an event, usually through the SDK's transactional outbox. The stream processor creates one dispatch job for each matching subscription, the scheduler queues it on PostgreSQL, AWS SQS FIFO, or NATS JetStream, and the router applies each pool's concurrency, rate limit and ordering before the platform signs and delivers the webhook. All state lives in PostgreSQL.
                 </p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1237,9 +1246,11 @@ reply.code(200).send();</code></pre>
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Resources</h4>
                     <ul class="space-y-2 text-gray-300">
-                        <li><a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="hover:text-white transition-colors">GitHub</a></li>
+                        <li><a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="hover:text-white transition-colors">Platform GitHub</a></li>
+                        <li><a href="https://github.com/flowcatalyst/framework" target="_blank" class="hover:text-white transition-colors">Framework GitHub</a></li>
                         <li><a href="https://docs.flowcatalyst.tech/" class="hover:text-white transition-colors">Documentation</a></li>
                         <li><a href="https://docs.flowcatalyst.tech/framework/" class="hover:text-white transition-colors">Application Frameworks</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="hover:text-white transition-colors">UI Kit Gallery</a></li>
                         <li><a href="https://github.com/flowcatalyst/flowcatalyst/releases" target="_blank" class="hover:text-white transition-colors">Releases</a></li>
                         <li><a href="https://github.com/flowcatalyst/flowcatalyst/issues" target="_blank" class="hover:text-white transition-colors">Issues</a></li>
                         <li><a href="mailto:andrew@belac.io" class="hover:text-white transition-colors">Contact</a></li>
@@ -1247,7 +1258,7 @@ reply.code(200).send();</code></pre>
                 </div>
             </div>
             <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-                <p>&copy; 2026 FlowCatalyst. Open source platform for business domain orientated event-driven applications.</p>
+                <p>&copy; 2026 FlowCatalyst. Open source platform for business domain oriented event-driven applications.</p>
             </div>
         </div>
     </footer>
