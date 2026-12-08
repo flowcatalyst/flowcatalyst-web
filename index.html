@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FlowCatalyst - The Platform Foundation for Multi-Tenant Business Applications</title>
-    <meta name="description" content="FlowCatalyst is an open source, self-hosted platform for multi-tenant, event-driven business applications: reliable event routing and signed webhooks, OAuth2/OIDC identity, serverless functions, data ingestion, scheduled jobs, real-time push, feature flags, and Go/Java/Rust application frameworks on PostgreSQL.">
+    <meta name="description" content="FlowCatalyst is an open source, self-hosted platform for multi-tenant, event-driven business applications: reliable event routing and signed webhooks, domain-aware OAuth2/OIDC identity, serverless functions, data ingestion, scheduled jobs, real-time push, feature flags, and Go/Java/Rust application frameworks on PostgreSQL.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -108,7 +108,6 @@
                         colors: {
                             primary: '#0967d2',
                             secondary: '#54708c',
-                            // The greys are the documentation's navy scale and follow the theme.
                             gray: {
                                 50: v('panel'), 100: v('chip'), 200: v('line'), 300: '#c5d2df', 400: '#9fb3c8',
                                 500: v('muted'), 600: v('body'), 700: v('body'), 800: v('fg'), 900: v('fg')
@@ -117,25 +116,16 @@
                                 50: v('tint'), 100: v('tint'), 200: v('tint-line'), 300: '#8cc8ff',
                                 600: '#0967d2', 700: '#0552b5', 800: v('link')
                             },
-                            // Washes that sit on a light or a dark surface alike.
                             green: wash('34 197 94'),
                             amber: wash('245 158 11'),
-                            orange: wash('249 115 22'),
-                            purple: wash('168 85 247'),
-                            teal: wash('20 184 166'),
-                            slate: wash('100 116 139'),
-                            rose: wash('244 63 94'),
-                            indigo: wash('99 102 241'),
-                            cyan: wash('6 182 212')
+                            orange: wash('249 115 22')
                         },
                         backgroundColor: {
                             white: v('surface'),
-                            // Dark surfaces (code, the footer) stay dark in both themes.
                             gray: { 600: '#486581', 700: '#334e68', 800: v('code-bar'), 900: v('code') }
                         },
                         textColor: {
                             primary: v('link'),
-                            // Text on the dark surfaces does not follow the theme.
                             gray: { 100: '#e6edf5', 200: '#d6e0ea' },
                             blue: { 600: v('link') },
                             green: { 800: v('ok') },
@@ -156,22 +146,22 @@
     <nav class="fc-nav sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-1">
-                <div class="flex items-center py-1">
-                    <img src="logopack/logo-horizontal-transparent.png" alt="FlowCatalyst" class="h-14">
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#why" class="fc-nav-link text-sm font-medium transition-colors">Why</a>
-                    <a href="#features" class="fc-nav-link text-sm font-medium transition-colors">Features</a>
-                    <a href="#getting-started" class="fc-nav-link text-sm font-medium transition-colors">Getting Started</a>
-                    <a href="#architecture" class="fc-nav-link text-sm font-medium transition-colors">Architecture</a>
-                    <a href="#about" class="fc-nav-link text-sm font-medium transition-colors">About</a>
+                <a href="#" class="flex items-center py-1">
+                    <img src="logopack/logo-horizontal-transparent.png" alt="FlowCatalyst" class="h-12">
+                </a>
+                <div class="hidden md:flex items-center space-x-7">
+                    <a href="#capabilities" class="fc-nav-link text-sm font-medium transition-colors">Capabilities</a>
+                    <a href="#how-it-works" class="fc-nav-link text-sm font-medium transition-colors">How It Works</a>
+                    <a href="#depth" class="fc-nav-link text-sm font-medium transition-colors">Decisions &amp; Ops</a>
+                    <a href="#frameworks" class="fc-nav-link text-sm font-medium transition-colors">Frameworks</a>
+                    <a href="#quick-start" class="fc-nav-link text-sm font-medium transition-colors">Quick Start</a>
                     <a href="https://docs.flowcatalyst.tech/" class="fc-nav-link text-sm font-medium transition-colors">Docs</a>
                     <div class="fc-theme" role="group" aria-label="Colour theme">
                         <button type="button" data-theme-choice="auto" aria-label="Use the system theme" title="Use the system theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.5h-11zM5.5 13.8h5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                         <button type="button" data-theme-choice="light" aria-label="Use the light theme" title="Use the light theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                         <button type="button" data-theme-choice="dark" aria-label="Use the dark theme" title="Use the dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                     </div>
-                    <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">GitHub</a>
+                    <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" rel="noopener" class="bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">GitHub</a>
                 </div>
                 <div class="md:hidden">
                     <button id="mobile-menu-btn" class="text-white hover:text-blue-300" aria-label="Menu">
@@ -184,494 +174,129 @@
             <!-- Mobile menu -->
             <div id="mobile-menu" class="hidden md:hidden pb-4">
                 <div class="flex flex-col space-y-2">
-                    <a href="#why" class="fc-nav-link font-medium transition-colors py-2">Why</a>
-                    <a href="#features" class="fc-nav-link font-medium transition-colors py-2">Features</a>
-                    <a href="#getting-started" class="fc-nav-link font-medium transition-colors py-2">Getting Started</a>
-                    <a href="#architecture" class="fc-nav-link font-medium transition-colors py-2">Architecture</a>
-                    <a href="#about" class="fc-nav-link font-medium transition-colors py-2">About</a>
+                    <a href="#capabilities" class="fc-nav-link font-medium transition-colors py-2">Capabilities</a>
+                    <a href="#how-it-works" class="fc-nav-link font-medium transition-colors py-2">How It Works</a>
+                    <a href="#depth" class="fc-nav-link font-medium transition-colors py-2">Decisions &amp; Ops</a>
+                    <a href="#frameworks" class="fc-nav-link font-medium transition-colors py-2">Frameworks</a>
+                    <a href="#quick-start" class="fc-nav-link font-medium transition-colors py-2">Quick Start</a>
                     <a href="https://docs.flowcatalyst.tech/" class="fc-nav-link font-medium transition-colors py-2">Docs</a>
                     <div class="py-2"><div class="fc-theme" role="group" aria-label="Colour theme">
                             <button type="button" data-theme-choice="auto" aria-label="Use the system theme" title="Use the system theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7.5h-11zM5.5 13.8h5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             <button type="button" data-theme-choice="light" aria-label="Use the light theme" title="Use the light theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                             <button type="button" data-theme-choice="dark" aria-label="Use the dark theme" title="Use the dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
                         </div></div>
-                    <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-center mt-2">GitHub</a>
+                    <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" rel="noopener" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-center mt-2">GitHub</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="bg-gray-50 border-b py-16 md:py-20">
+    <!-- 1. Hero & Single Capability Map -->
+    <section id="capabilities" class="bg-gray-50 border-b py-14 md:py-16 scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <div class="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-block bg-primary/10 text-primary px-3.5 py-1.5 rounded-full text-sm font-medium mb-5">
                     Open source &middot; Apache 2.0 &middot; Self-hosted
                 </div>
-                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-5 leading-tight">
                     The Platform Foundation for<br>Multi-Tenant Business Applications
                 </h1>
-                <p class="text-xl md:text-2xl text-gray-600 mb-5 max-w-4xl mx-auto leading-relaxed">
-                    Stop stitching together separate auth servers, webhook routers, job schedulers, data ingestors, feature flags, and admin consoles.
+                <p class="text-lg md:text-xl text-gray-600 mb-7 leading-relaxed">
+                    Reliable event routing and signed webhooks, domain-aware OAuth2/OIDC identity, serverless functions, data ingestion, real-time push, and operator tooling &mdash; in one Go binary on PostgreSQL, paired with Go, Java 25, and Rust application frameworks.
                 </p>
-                <p class="text-lg text-gray-600 mb-9 max-w-4xl mx-auto leading-relaxed">
-                    FlowCatalyst brings reliable event-driven messaging, OAuth2/OIDC identity, serverless functions, data ingestion, real-time push, configuration, and operator tooling into one cohesive, self-hosted platform &mdash; unified by one model of tenants, applications, and permissions, running from a single binary on PostgreSQL, and paired with application frameworks and idiomatic SDKs.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <a href="#getting-started" class="bg-primary text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-blue-700 transition-colors">
-                        Get Started
-                    </a>
-                    <a href="https://docs.flowcatalyst.tech/" class="border border-primary text-primary px-8 py-3 rounded-lg text-lg font-medium hover:bg-primary hover:text-white transition-colors">
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-3.5">
+                    <a href="https://docs.flowcatalyst.tech/" class="bg-primary text-white px-7 py-3 rounded-lg text-base font-medium hover:bg-blue-700 transition-colors">
                         Read the Docs
                     </a>
+                    <a href="#quick-start" class="border border-primary text-primary px-7 py-3 rounded-lg text-base font-medium hover:bg-primary hover:text-white transition-colors">
+                        Run Locally in 2 Minutes
+                    </a>
+                    <a href="https://docs.flowcatalyst.tech/decisions/" class="text-primary font-medium text-base px-3 py-2 hover:underline">
+                        53 Architecture Decisions &rarr;
+                    </a>
                 </div>
-            </div>
-
-            <!-- Capabilities Highlight Block -->
-            <div class="mt-14 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl overflow-hidden text-left">
-                <div class="flex flex-wrap items-center justify-between gap-2 px-6 sm:px-8 py-4 bg-gray-800 border-b border-gray-700">
-                    <span class="text-xs font-mono uppercase tracking-wider text-blue-300 font-semibold">Everything built into one cohesive platform</span>
-                    <span class="text-xs font-mono text-gray-400">Single binary &middot; Multi-tenant by default &middot; One audit trail</span>
-                </div>
-                <div class="p-6 sm:p-8 lg:p-10 grid md:grid-cols-2 gap-x-10 gap-y-6">
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Reliable Event Routing &amp; Signed Webhooks</h2>
-                            <p class="text-sm text-gray-300 mt-1">Transactional outbox, subscription fan-out, per-group FIFO ordering, per-pool rate and concurrency limits, backoff retries, and HMAC-SHA256 delivery.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Domain-Aware OAuth2 / OIDC Identity</h2>
-                            <p class="text-sm text-gray-300 mt-1">Integrated with clients, apps, roles, and permissions &mdash; plus SSO federation (Entra, Google, OIDC), passkeys, 2FA, service accounts, Customer Portal, and Field-Worker identity.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Application Frameworks &amp; SDKs</h2>
-                            <p class="text-sm text-gray-300 mt-1">Full Go, Java 25, and Rust application frameworks with shared server-rendered and Vue UI kits, plus idiomatic SDKs for Go, Java, TypeScript, PHP (Laravel), and Rust.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Operator Console, Audit &amp; AI-Ready MCP</h2>
-                            <p class="text-sm text-gray-300 mt-1">Searchable events, dispatch jobs, and attempts with one-click requeue/cancel, full audit logs, Prometheus metrics, and a read-only MCP server.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Serverless Functions</h2>
-                            <p class="text-sm text-gray-300 mt-1">Versioned WebAssembly, JavaScript, and JVM functions triggered by events, schedules, or HTTP &mdash; deployed and scaled without extra servers.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Data Ingestion (Apache Camel)</h2>
-                            <p class="text-sm text-gray-300 mt-1">Pull or receive data from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP pushes, split payloads, and route straight into events or dispatch jobs.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Scheduled Jobs (HA Cron)</h2>
-                            <p class="text-sm text-gray-300 mt-1">Six-field cron schedules with leader locking so exactly one instance fires each tick, signed deliveries, manual runs, and full execution logs.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Real-Time Push Gateway (SSE)</h2>
-                            <p class="text-sm text-gray-300 mt-1">Stream live signals to browsers, web apps, and field devices over Server-Sent Events with per-application topic rules and short-lived tickets.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Feature Flags, Config &amp; Encrypted Secrets</h2>
-                            <p class="text-sm text-gray-300 mt-1">Strictly typed BOOL and ENUM flags with targeting, percentage rollouts, and kill switches, alongside global/per-client config and audited secret reveals.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3.5">
-                        <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                        </span>
-                        <div>
-                            <h2 class="text-base font-semibold text-white">Mobile App Updates (Expo OTA)</h2>
-                            <p class="text-sm text-gray-300 mt-1">Signed over-the-air updates, staged rollouts, instant rollbacks, and direct install links for sideloaded Android builds.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Section -->
-    <section id="why" class="py-20 bg-white border-b scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-3">
-                    Why event-driven at the core
-                </div>
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    Events Bring Order to Chaos.<br class="hidden sm:inline"> Every Hand-Off Needs the Same Machinery.
-                </h2>
-                <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-                    Real business platforms grow into multiple services, customer portals, background workers, and partner integrations. Point-to-point HTTP calls turn that growth into brittle chains where one slow dependency stalls everything. Business events give multi-service systems a clear, decoupled backbone &mdash; and every hand-off quietly needs the same machinery. When each service builds it alone, the copies diverge and most are incomplete.
+                <p class="mt-6 text-sm text-gray-500">
+                    Built for real multi-tenant operational and supply-chain workloads: message routing and OIDC identity run in production today, with the dispatch scheduler and five new applications in staging.
                 </p>
             </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Services stay decoupled</h3>
-                    <p class="text-gray-600 text-sm mb-3">An order placed in one service may need to reach the warehouse, invoicing, analytics, and a partner API &mdash; without the producer knowing any of them.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> publish once; subscriptions bind event types to endpoints. Add a new service by subscribing, with each delivery tracked on its own.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Back-pressure and polite retries</h3>
-                    <p class="text-gray-600 text-sm mb-3">A traffic spike or a slow downstream service must not overwhelm a consumer, trigger cascading failures, or starve healthy services.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> per-consumer dispatch pools cap concurrency and rate, deferring excess work when full instead of dropping it, paired with backoff retries, circuit breakers, and a visible <code class="bg-white px-1 rounded border">FAILED</code> state.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Order without a global bottleneck</h3>
-                    <p class="text-gray-600 text-sm mb-3">Events about the same order must arrive in sequence, but unrelated orders should never wait behind one slow consumer.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> first-in, first-out within a message group, in parallel across groups, with head-of-line deferral so one slow group never sets the pace for all.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Delivered once, never lost</h3>
-                    <p class="text-gray-600 text-sm mb-3">If a service crashes just after saving its own data, the event still has to go out &mdash; and never run twice at the same time.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> writes the event in your database transaction and locks every in-flight job for once-and-only-once delivery, while letting you replay events to new subscribers or intentionally resend jobs when needed.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Someone has to be able to see it</h3>
-                    <p class="text-gray-600 text-sm mb-3">Did the warehouse get order 4711? What failed, why, and can we send it again without writing a one-off script?</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> every event, delivery and attempt is stored and searchable. Operators inspect, requeue, cancel or complete from one console.</p>
-                </div>
-                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">It belongs to a customer</h3>
-                    <p class="text-gray-600 text-sm mb-3">All of this has to respect which tenant the data, the integrations, and the users belong to.</p>
-                    <p class="text-gray-900 text-sm"><span class="text-primary font-semibold">FlowCatalyst:</span> one model of clients, applications and access tiers, shared by messaging and by the built-in identity provider.</p>
-                </div>
-            </div>
-            <div class="mt-12 bg-blue-50 border border-blue-200 rounded-xl p-8">
-                <h3 class="text-xl font-semibold text-gray-900 mb-6">What it deliberately is not</h3>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div>
-                        <h4 class="font-semibold text-gray-900 mb-1">Not a message broker</h4>
-                        <p class="text-sm text-gray-600">Applications publish and receive over HTTP. For raw high-volume streaming between your own services, use a broker directly.</p>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-gray-900 mb-1">Not a workflow engine</h4>
-                        <p class="text-sm text-gray-600">It routes events and fires schedules rather than executing workflow graphs. For complex multi-step processes, orchestrate via process managers subscribing to events.</p>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-gray-900 mb-1">Not schema-enforced at ingest</h4>
-                        <p class="text-sm text-gray-600">FlowCatalyst acts as an event, API, and process registry for discovery, documentation, and tooling &mdash; without blocking or rejecting events at ingest.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-10">
-                <a href="https://docs.flowcatalyst.tech/overview/what-is-flowcatalyst/" class="text-primary font-medium hover:underline">What FlowCatalyst is, in full &rarr;</a>
-                <a href="https://docs.flowcatalyst.tech/decisions/" class="text-primary font-medium hover:underline">Why it is built this way: the decision records &rarr;</a>
-            </div>
-        </div>
-    </section>
 
-    <!-- What's Included Section -->
-    <section class="py-16 bg-white border-b">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                    One Binary. Everything Included.
-                </h2>
-                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                    No external broker to cluster. No separate identity server to wire up. PostgreSQL is the only required dependency: the dispatch queue runs on it by default, or on AWS SQS FIFO or NATS JetStream. <code class="bg-gray-100 px-1 rounded">fcdev</code> runs everything locally in one process with an embedded PostgreSQL, and <code class="bg-gray-100 px-1 rounded">fc-server</code> runs the same subsystems in production.
-                </p>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Platform API</div>
-                    <div class="text-sm text-gray-500">REST, OIDC and web console</div>
+            <!-- Single Comprehensive Capability Map (no repeated grids below) -->
+            <div class="mt-12 bg-gray-900 border border-gray-700 rounded-2xl shadow-xl overflow-hidden text-left">
+                <div class="flex flex-wrap items-center justify-between gap-2 px-6 sm:px-8 py-3.5 bg-gray-800 border-b border-gray-700">
+                    <span class="text-xs font-mono uppercase tracking-wider text-blue-300 font-semibold">One binary &middot; One tenant model &middot; One audit trail</span>
+                    <a href="https://docs.flowcatalyst.tech/overview/architecture/" class="text-xs font-mono text-blue-300 hover:underline">Architecture map &rarr;</a>
                 </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Stream Processor</div>
-                    <div class="text-sm text-gray-500">Matches subscriptions</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Dispatch Scheduler</div>
-                    <div class="text-sm text-gray-500">Claims and queues jobs</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Router</div>
-                    <div class="text-sm text-gray-500">Pool limits and ordering</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Outbox Processor</div>
-                    <div class="text-sm text-gray-500">Transactional publishing</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Scheduled Jobs</div>
-                    <div class="text-sm text-gray-500">Cron with locking</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Functions Runner</div>
-                    <div class="text-sm text-gray-500">Wasm, JS and JVM runtimes</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Data Ingestion</div>
-                    <div class="text-sm text-gray-500">SFTP, S3, queues, APIs &amp; HTTP</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Push Gateway</div>
-                    <div class="text-sm text-gray-500">Live SSE to browsers &amp; devices</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">Flags &amp; Config</div>
-                    <div class="text-sm text-gray-500">Typed flags &amp; encrypted secrets</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">App Updates</div>
-                    <div class="text-sm text-gray-500">Signed Expo OTA &amp; binaries</div>
-                </div>
-                <div class="bg-gray-50 p-4 rounded-lg">
-                    <div class="text-primary font-semibold">MCP Server</div>
-                    <div class="text-sm text-gray-500">Read-only, for AI assistants</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="features" class="py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    Everything You Need to Build
-                </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    A complete platform foundation with identity, events, ingestion, functions, and operations built in.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature 1: One Binary -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Developer Friendly Deployment</h3>
-                    <p class="text-gray-600">fcdev runs the whole platform locally in one process with an embedded PostgreSQL: no Docker and no queue service. In production, fc-server is one binary whose subsystems you switch on with environment variables.</p>
-                </div>
-                <!-- Feature 2: Multi-Client -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Multi-Client Architecture</h3>
-                    <p class="text-gray-600">Clients are tenants. Events, subscriptions, dispatch pools and users can be scoped to a client, and a client-scoped user never sees another client's data. Three tiers cover platform staff, partners and tenants.</p>
-                </div>
-                <!-- Feature 3: OIDC -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Domain-Aware OIDC Provider</h3>
-                    <p class="text-gray-600">An integrated OAuth2/OIDC provider that natively understands your clients, applications, roles, and permissions &mdash; not a generic auth server bolted on. Supports Entra/Google/OIDC federation, passkeys, 2FA, service accounts, Customer Portal, and Field-Worker identity.</p>
-                </div>
-                <!-- Feature 4: Control Plane -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Centralized Control Plane</h3>
-                    <p class="text-gray-600">Manage applications, users, roles, event types, subscriptions, dispatch jobs, scheduled jobs and functions from one web console, with an audit log of every administrative action.</p>
-                </div>
-                <!-- Feature 5: Event Delivery -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Reliable Event Delivery</h3>
-                    <p class="text-gray-600">Once-and-only-once delivery with in-flight locking and automatic retries on unacknowledged failures, per-group ordering, dispatch pools for concurrency and rate limits, and HMAC-SHA256 signed webhooks. Replay events to new subscribers or intentionally resend dispatch jobs whenever needed.</p>
-                </div>
-                <!-- Feature 6: Observability -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Maximum Observability</h3>
-                    <p class="text-gray-600">Filter events and dispatch jobs, read every delivery attempt, and requeue, cancel or complete failed jobs from the console. Prometheus metrics and a router dashboard are built in.</p>
-                </div>
-                <!-- Feature 7: Outbox and SDKs -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Application Frameworks, Outbox &amp; SDKs</h3>
-                    <p class="text-gray-600"><a href="https://docs.flowcatalyst.tech/framework/" class="text-primary font-medium hover:underline">Go, Java 25 and Rust application frameworks</a> for building complete multi-tenant services — plus SDKs for Go, Java, TypeScript, PHP (Laravel) and Rust handling events, outbox writes, sync and signatures.</p>
-                </div>
-                <!-- Feature 8: Scheduled Jobs -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Scheduled Jobs</h3>
-                    <p class="text-gray-600">Cron-driven jobs delivered as signed requests, with locking so exactly one instance fires each tick, manual firing, and a history and log for every run.</p>
-                </div>
-                <!-- Feature 9: Functions -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Functions</h3>
-                    <p class="text-gray-600">Small programs in Go, Rust, TypeScript, or Java that the platform stores, versions, and runs in WebAssembly, JavaScript, or JVM sandboxes &mdash; wired to events, schedules, and HTTP with no server of yours to run.</p>
-                </div>
-                <!-- Feature 10: Data Ingestion -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Data Ingestion</h3>
-                    <p class="text-gray-600">Bring external data into your event pipeline from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP pushes via the Apache Camel ingestor runtime, with leases, payload splitting, and failure pacing.</p>
-                </div>
-                <!-- Feature 11: Feature Flags, Config & Secrets -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Feature Flags, Config &amp; Secrets</h3>
-                    <p class="text-gray-600">Strictly typed BOOL and ENUM feature flags with targeting rules, percentage rollouts, and kill switches, alongside global or per-client configuration and encrypted secrets with audited reveals.</p>
-                </div>
-                <!-- Feature 12: Real-Time Push & App Updates -->
-                <div class="bg-white p-8 rounded-xl shadow-sm border">
-                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
-                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Real-Time Push &amp; App Updates</h3>
-                    <p class="text-gray-600">Stream live signals to browsers and field devices over SSE with per-application topic rules and tickets, and ship signed over-the-air Expo updates and Android binaries with staged rollouts.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Identity Section -->
-    <section class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                        Identity Built In &mdash; Not Bolted On
-                    </h2>
-                    <p class="text-lg text-gray-600 mb-8">
-                        Unlike a standalone, domain-agnostic IdP such as Keycloak or Auth0, FlowCatalyst's OAuth2/OIDC provider natively knows your clients, application entitlements, roles, and permissions. Tokens arrive already scoped to the right tenants and apps, with no login hooks, claim-sync glue, or separate credential stores.
-                    </p>
-                    <ul class="space-y-4">
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Federation</strong> with Microsoft Entra, Google, and any standards-compliant OIDC provider</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Passkeys and two-factor authentication</strong> with authenticator apps or email PINs, and recovery codes</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Service accounts</strong> with the client credentials grant for machine-to-machine auth</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Per-domain sign-in</strong> that routes each email domain to its identity provider or to password login</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Role-based access control</strong> with four-segment permissions, delegable to a client's own administrators</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Three tiers:</strong> Anchor (platform staff, every client), Partner (a set of clients), Client (exactly one tenant)</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="bg-white p-8 rounded-xl shadow-lg border">
-                    <div class="text-sm font-mono text-gray-500 mb-2">// Federated login flow</div>
-                    <div class="space-y-3 text-sm">
-                        <div class="flex items-center">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium mr-3">1</span>
-                            <span>User enters email: <code class="bg-gray-100 px-1 rounded">user@company.com</code></span>
+                <div class="p-6 sm:p-8 grid md:grid-cols-2 gap-x-10 gap-y-5">
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Event Routing &amp; Signed Webhooks</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Transactional outbox, per-group FIFO ordering, per-pool concurrency and rate limits, and at-least-once delivery with per-job locking, stable job IDs for safe deduplication, and HMAC-SHA256 signatures.</p>
                         </div>
-                        <div class="flex items-center">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium mr-3">2</span>
-                            <span>Domain matched to Microsoft Entra IdP</span>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Domain-Aware OAuth2 / OIDC Identity</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Integrated with clients, applications, roles, and permissions &mdash; plus Entra/Google/OIDC federation, passkeys, 2FA, service accounts, and separate Customer Portal and Field-Worker planes.</p>
                         </div>
-                        <div class="flex items-center">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium mr-3">3</span>
-                            <span>Redirect to Entra for authentication</span>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Application Frameworks &amp; SDKs</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Peer Go, Java 25, and Rust application frameworks with shared server-rendered and Vue UI kits, plus idiomatic SDKs for Go, Java, TypeScript, PHP (Laravel), and Rust.</p>
                         </div>
-                        <div class="flex items-center">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium mr-3">4</span>
-                            <span>FlowCatalyst issues tokens to your application</span>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Operator Console, Audit &amp; MCP</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Searchable events, dispatch jobs, and attempts with one-click or bulk requeue, full administrative audit logs, Prometheus metrics, and a read-only MCP server.</p>
                         </div>
-                        <div class="flex items-center">
-                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs font-medium mr-3">5</span>
-                            <span>User has access to assigned clients & roles</span>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Serverless Functions &amp; Scheduled Jobs</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Versioned Wasm, JavaScript, and JVM functions triggered by events, HTTP, or six-field HA cron schedules with leader locking and full run logs.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Data Ingestion (Apache Camel)</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Pull or receive from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP pushes with leases, payload splitting, and failure pacing straight into events or jobs.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Real-Time Push (SSE) &amp; Expo OTA Updates</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Stream live updates to browsers and field devices with per-app topic rules and short-lived tickets, and serve signed over-the-air Expo bundles with staged rollouts.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-400" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        </span>
+                        <div>
+                            <h2 class="text-sm font-semibold text-white">Feature Flags, Config &amp; Encrypted Secrets</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Typed BOOL and ENUM flags with targeting, percentage rollouts, and kill switches, alongside global/per-client config and encrypted secrets with audited reveals.</p>
                         </div>
                     </div>
                 </div>
@@ -679,117 +304,51 @@
         </div>
     </section>
 
-    <!-- Observability Section -->
-    <section class="py-20 bg-white">
+    <!-- 2. How It Works: Event Path & Real Code -->
+    <section id="how-it-works" class="py-16 bg-white border-b scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="order-2 md:order-1 bg-gray-900 p-6 rounded-xl shadow-lg">
-                    <div class="text-xs text-gray-400 mb-4 font-mono">DISPATCH JOB DETAILS</div>
-                    <div class="space-y-3 text-sm font-mono">
-                        <div class="flex justify-between">
-                            <span class="text-gray-400">Job ID:</span>
-                            <span class="text-green-400">0HZXEQ5Y8JY5Z</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-400">Status:</span>
-                            <span class="text-red-400">FAILED</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-400">Attempts:</span>
-                            <span class="text-white">3 / 3</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span class="text-gray-400">Last Error:</span>
-                            <span class="text-red-400">Connection error</span>
-                        </div>
-                        <div class="border-t border-gray-700 pt-3 mt-3">
-                            <div class="text-gray-400 mb-2">Actions:</div>
-                            <div class="flex gap-2">
-                                <span class="bg-blue-600 text-white px-3 py-1 rounded text-xs cursor-pointer hover:bg-blue-700">Requeue</span>
-                                <span class="bg-green-600 text-white px-3 py-1 rounded text-xs cursor-pointer hover:bg-green-700">Complete</span>
-                                <span class="bg-gray-600 text-white px-3 py-1 rounded text-xs cursor-pointer hover:bg-gray-700">Cancel</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="order-1 md:order-2">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                        See Everything. Fix Anything.
-                    </h2>
-                    <p class="text-lg text-gray-600 mb-8">
-                        Designed for maximum observability. Every event, every dispatch job, every delivery attempt is visible and actionable.
-                    </p>
-                    <ul class="space-y-4">
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Search &amp; filter</strong> events and dispatch jobs by application, event type, status, client, message group and time range</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Requeue</strong> failed deliveries, one job at a time or in bulk, with a full retry budget</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Resolve failures</strong> from the console: read every attempt, then requeue, cancel or mark the job complete</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Audit log and login attempts</strong> record every administrative action and every sign-in, human or machine</span>
-                        </li>
-                        <li class="flex items-start">
-                            <svg class="w-6 h-6 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                            <span class="text-gray-700"><strong>Built-in MCP server</strong> lets AI assistants inspect event types, schemas, OpenAPI specs, and subscriptions read-only</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- In Your Code Section -->
-    <section id="code" class="py-20 bg-white border-t scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
                     Publish in Your Transaction. Receive a Signed Webhook.
                 </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    The producer writes the event next to its own data and commits once. The consumer gets an HTTP request it can verify. Everything between the two is the platform's job.
+                <p class="text-lg text-gray-600">
+                    Your service commits its business change and event together. FlowCatalyst fans out subscriptions, enforces per-group ordering and per-pool back-pressure, locks each in-flight job, and delivers signed HTTP webhooks at least once with a stable job ID so consumers deduplicate safely &mdash; while supporting replay and intentional resend.
                 </p>
             </div>
-            <div class="grid lg:grid-cols-2 gap-8">
-                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
+
+            <!-- Event Path -->
+            <div class="bg-gray-50 p-5 rounded-xl border mb-8">
+                <div class="flex flex-wrap justify-center items-center gap-2 text-sm font-medium">
+                    <span class="bg-white border text-gray-800 px-3 py-1.5 rounded">Your application</span>
+                    <span class="text-gray-400">&rarr;</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1.5 rounded">Platform API</span>
+                    <span class="text-gray-400">&rarr;</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1.5 rounded">Stream processor</span>
+                    <span class="text-gray-400">&rarr;</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1.5 rounded">Dispatch scheduler</span>
+                    <span class="text-gray-400">&rarr;</span>
+                    <span class="bg-amber-100 text-amber-800 px-3 py-1.5 rounded">Queue (PG / SQS / NATS)</span>
+                    <span class="text-gray-400">&rarr;</span>
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1.5 rounded">Router</span>
+                    <span class="text-gray-400">&rarr;</span>
+                    <span class="bg-white border text-gray-800 px-3 py-1.5 rounded">Your endpoint</span>
+                </div>
+            </div>
+
+            <!-- Code -->
+            <div class="grid lg:grid-cols-2 gap-6 items-stretch">
+                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden flex flex-col">
                     <div class="flex items-center px-4 py-3 bg-gray-800">
-                        <span class="text-gray-300 text-sm font-medium">1. Publish: the order and its event commit together</span>
+                        <span class="text-gray-200 text-sm font-medium">1. Publish: order and event commit together</span>
                         <span class="ml-auto text-gray-400 text-xs font-mono">TypeScript</span>
                     </div>
-                    <pre class="p-6 text-sm text-gray-100 overflow-x-auto leading-relaxed"><code>import { Pool } from "pg";
-import {
-  CreateEventDto, OutboxManager, PgOutboxDriver,
-} from "@flowcatalyst/sdk";
-
-const pool = new Pool({ connectionString });
-const driver = new PgOutboxDriver(pool);
-const outbox = new OutboxManager(driver, outboxClientId);
-
-await driver.withTransaction(async (tx) =&gt; {
-  // your business change
+                    <pre class="p-5 text-sm text-gray-100 overflow-x-auto leading-relaxed flex-1"><code>await driver.withTransaction(async (tx) =&gt; {
   await tx.query(
     "UPDATE orders SET status = 'placed' WHERE id = $1",
     [orderId],
   );
 
-  // the event, in the same transaction
+  // Written to the outbox in the same transaction
   await outbox.createEvent(
     CreateEventDto
       .create("orders:sales:order:placed", { orderId })
@@ -798,15 +357,12 @@ await driver.withTransaction(async (tx) =&gt; {
   );
 });</code></pre>
                 </div>
-                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
+                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden flex flex-col">
                     <div class="flex items-center px-4 py-3 bg-gray-800">
-                        <span class="text-gray-300 text-sm font-medium">2. Receive: verify, handle once, answer</span>
+                        <span class="text-gray-200 text-sm font-medium">2. Receive: verify raw bytes, deduplicate by job ID</span>
                         <span class="ml-auto text-gray-400 text-xs font-mono">TypeScript</span>
                     </div>
-                    <pre class="p-6 text-sm text-gray-100 overflow-x-auto leading-relaxed"><code>import { verifyDeliverySignature } from "@flowcatalyst/sdk";
-
-// rawBody: the body exactly as received, before JSON parsing.
-// Throws on a wrong or stale signature.
+                    <pre class="p-5 text-sm text-gray-100 overflow-x-auto leading-relaxed flex-1"><code>// Verify the exact received bytes before JSON parsing.
 verifyDeliverySignature({
   rawBody,
   signature: req.headers["x-flowcatalyst-signature"],
@@ -814,451 +370,377 @@ verifyDeliverySignature({
   secret: process.env.FLOWCATALYST_SIGNING_SECRET!,
 });
 
-// The job id is the same on every retry:
-// use it to handle a delivery once.
+// Stable across retries so consumers deduplicate safely.
 const jobId = req.headers["x-dispatch-job-id"];
 await reserveStock(jobId, JSON.parse(rawBody.toString()));
-
-// 2xx means delivered. A failure is retried with backoff.
 reply.code(200).send();</code></pre>
                 </div>
             </div>
-            <p class="text-center text-gray-600 mt-8">
-                The same two steps in Go, Java and PHP (Laravel):
-                <a href="https://docs.flowcatalyst.tech/guides/apps/publish-events/" class="text-primary font-medium hover:underline">publish events with the outbox</a>
-                and
-                <a href="https://docs.flowcatalyst.tech/guides/apps/receive-webhooks/" class="text-primary font-medium hover:underline">receive deliveries and verify signatures</a>.
+            <p class="text-center text-sm text-gray-600 mt-6">
+                Same contract in Go, Java, Rust, and PHP (Laravel):
+                <a href="https://docs.flowcatalyst.tech/guides/apps/publish-events/" class="text-primary font-medium hover:underline">publish via the outbox</a>,
+                <a href="https://docs.flowcatalyst.tech/guides/apps/receive-webhooks/" class="text-primary font-medium hover:underline">verify &amp; receive webhooks</a>, and
+                <a href="https://docs.flowcatalyst.tech/concepts/delivery/" class="text-primary font-medium hover:underline">delivery guarantees</a>.
             </p>
         </div>
     </section>
 
-    <!-- Go Framework Section -->
-    <section id="framework" class="py-20 bg-gray-50 border-t scroll-mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-5 gap-12 items-start">
-                <div class="lg:col-span-2">
-                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                        In Go, the Standard Library Is Almost the Framework
+    <!-- 3. Identity & Operator Control (two focused visual differentiators) -->
+    <section class="py-16 bg-gray-50 border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            <!-- Identity -->
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Domain-aware identity</div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                        Identity Built In &mdash; Not Bolted On
                     </h2>
-                    <p class="text-lg text-gray-600 mb-4">
-                        Building a new service beside FlowCatalyst? The application framework for Go is thin on purpose. Go already ships an HTTP server, structured logging, JSON, cryptography and a test runner, so the framework uses them directly instead of wrapping them.
+                    <p class="text-gray-600 mb-5 leading-relaxed">
+                        Unlike a standalone, domain-agnostic IdP such as Keycloak or Auth0, FlowCatalyst's OAuth2/OIDC provider natively knows your clients, application entitlements, roles, and permissions. Tokens arrive already scoped to the right tenants and apps, with no login hooks or claim-sync glue.
                     </p>
-                    <p class="text-lg text-gray-600 mb-4">
-                        What it adds is the part the standard library has no opinion on: <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, one-transaction use cases with the outbox, tenancy on every request, typed operations that emit OpenAPI and MCP tools, long-running operations, field-level encryption and erasure, sign-in against the platform, locks, partitioned tables, and shared server-rendered and Vue UI kits.
-                    </p>
-                    <p class="text-gray-600 mb-6">
-                        Beyond that it needs a PostgreSQL driver, and Redis or S3 drivers only if you choose them. Less to learn, less to audit, nothing locked away. The same contracts and capability set are implemented across Go, Java 25 and Rust as equal peers (Go has the most use internally), so services in any of them are interchangeable to the platform.
-                    </p>
-                    <div class="flex flex-wrap items-center gap-3 mb-4">
-                        <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-5 py-2.5 rounded-lg font-medium hover:bg-blue-700 transition-colors inline-block">
-                            Framework Docs
-                        </a>
-                        <a href="https://github.com/flowcatalyst/framework" target="_blank" class="border border-primary text-primary px-5 py-2.5 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors inline-block">
-                            Framework on GitHub
-                        </a>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-                        <a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="text-primary font-medium hover:underline">UI Kit Component Gallery &rarr;</a>
-                        <a href="https://docs.flowcatalyst.tech/framework/status/" class="text-primary font-medium hover:underline">Framework Status Matrix &rarr;</a>
+                    <ul class="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-800 font-bold">&check;</span>
+                            <span><strong>Three tiers:</strong> Anchor (platform), Partner (selected clients), Client (one tenant)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-800 font-bold">&check;</span>
+                            <span><strong>SSO federation:</strong> Entra, Google, and OIDC routed by email domain</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-800 font-bold">&check;</span>
+                            <span><strong>Separate identity planes:</strong> Customer Portals and PIN/device-bound Field Workers</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-800 font-bold">&check;</span>
+                            <span><strong>Passkeys, 2FA &amp; service accounts:</strong> delegable client-level RBAC</span>
+                        </li>
+                    </ul>
+                    <div class="mt-5 flex flex-wrap gap-5 text-sm">
+                        <a href="https://docs.flowcatalyst.tech/concepts/tenancy/" class="text-primary font-medium hover:underline">Tenancy &amp; tiers &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/concepts/portal-identity/" class="text-primary font-medium hover:underline">Portal identity &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/concepts/field-workers/" class="text-primary font-medium hover:underline">Field-worker identity &rarr;</a>
                     </div>
                 </div>
-                <div class="lg:col-span-3 grid sm:grid-cols-2 gap-4">
-                    <div class="bg-white p-5 rounded-xl border border-gray-200">
-                        <div class="font-mono text-sm text-primary font-semibold mb-1">net/http</div>
-                        <p class="text-sm text-gray-600">Handlers take <code class="bg-gray-100 px-1 rounded">http.ResponseWriter</code> and <code class="bg-gray-100 px-1 rounded">*http.Request</code> and return an error. No web framework and no third-party router.</p>
+                <div class="lg:col-span-5 bg-white p-6 rounded-xl shadow-sm border">
+                    <div class="text-xs font-mono text-gray-500 mb-3">// Federated sign-in flow</div>
+                    <div class="space-y-2.5 text-sm">
+                        <div class="flex items-center"><span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-xs font-mono mr-3">1</span><span>User enters <code class="bg-gray-100 px-1 rounded">user@company.com</code></span></div>
+                        <div class="flex items-center"><span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-xs font-mono mr-3">2</span><span>Domain matched to organisation's Entra / OIDC IdP</span></div>
+                        <div class="flex items-center"><span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-xs font-mono mr-3">3</span><span>Authenticated at IdP and returned to FlowCatalyst</span></div>
+                        <div class="flex items-center"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded text-xs font-mono mr-3">4</span><span>Token issued with tier, entitled clients, apps &amp; roles</span></div>
                     </div>
-                    <div class="bg-white p-5 rounded-xl border border-gray-200">
-                        <div class="font-mono text-sm text-primary font-semibold mb-1">log/slog</div>
-                        <p class="text-sm text-gray-600">Structured logging is the standard logger. No logging library to choose or configure.</p>
+                </div>
+            </div>
+
+            <!-- Observability -->
+            <div class="grid lg:grid-cols-12 gap-10 items-center pt-10 border-t">
+                <div class="lg:col-span-5 order-2 lg:order-1 bg-gray-900 p-6 rounded-xl shadow-lg">
+                    <div class="text-xs text-gray-400 mb-3 font-mono">DISPATCH JOB &middot; CONSOLE</div>
+                    <div class="space-y-2.5 text-sm font-mono">
+                        <div class="flex justify-between"><span class="text-gray-400">Job ID</span><span class="text-green-400">djb_0HZXEQ5Y8JY5Z</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Status</span><span class="text-red-400">FAILED</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Attempts</span><span class="text-white">3 / 3</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Last Error</span><span class="text-red-400">503 Upstream timeout</span></div>
+                        <div class="border-t border-gray-700 pt-3 mt-3 flex gap-2">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded text-xs">Requeue</span>
+                            <span class="bg-green-600 text-white px-3 py-1 rounded text-xs">Complete</span>
+                            <span class="bg-gray-600 text-white px-3 py-1 rounded text-xs">Cancel</span>
+                        </div>
                     </div>
-                    <div class="bg-white p-5 rounded-xl border border-gray-200">
-                        <div class="font-mono text-sm text-primary font-semibold mb-1">encoding/json</div>
-                        <p class="text-sm text-gray-600">Request and response bodies are decoded and encoded by the standard library.</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-gray-200">
-                        <div class="font-mono text-sm text-primary font-semibold mb-1">crypto/*</div>
-                        <p class="text-sm text-gray-600">Sessions, token verification and DPoP proofs are built on the standard crypto packages. No JOSE or OIDC library.</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-gray-200">
-                        <div class="font-mono text-sm text-primary font-semibold mb-1">context</div>
-                        <p class="text-sm text-gray-600">Deadlines and cancellation are plain contexts, all the way down to the database.</p>
-                    </div>
-                    <div class="bg-white p-5 rounded-xl border border-gray-200">
-                        <div class="font-mono text-sm text-primary font-semibold mb-1">testing</div>
-                        <p class="text-sm text-gray-600">Tests are ordinary Go tests, run against a real PostgreSQL. No test framework.</p>
+                </div>
+                <div class="lg:col-span-7 order-1 lg:order-2">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Operational control</div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+                        See Every Delivery. Fix Failures Without Scripts.
+                    </h2>
+                    <p class="text-gray-600 mb-5 leading-relaxed">
+                        Every event, dispatch job, delivery attempt, login, and administrative change is stored and searchable in the console &mdash; with Prometheus metrics and a built-in read-only MCP server so engineers and AI assistants can inspect event types, schemas, OpenAPI specs, and subscriptions safely.
+                    </p>
+                    <div class="flex flex-wrap gap-5 text-sm">
+                        <a href="https://docs.flowcatalyst.tech/operations/monitoring/" class="text-primary font-medium hover:underline">Monitoring &amp; metrics &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/operations/runbooks/requeue-and-redrive/" class="text-primary font-medium hover:underline">Requeue &amp; redrive runbook &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/reference/mcp-tools/" class="text-primary font-medium hover:underline">MCP tools &rarr;</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Getting Started Section -->
-    <section id="getting-started" class="py-20 bg-white border-t">
+    <!-- 4. Engineering Depth: Decisions, Operations & Honest Scope -->
+    <section id="depth" class="py-16 bg-white border-b scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    Developer &amp; AI Friendly. Production Ready.
+            <div class="max-w-3xl mb-10">
+                <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Engineering depth</div>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                    Read the Decisions, Runbooks, and Trade-Offs
                 </h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    Get the entire platform running on your machine in a few minutes. No Docker, no queue service, no Redis.
+                <p class="text-lg text-gray-600">
+                    The documentation is written for engineers evaluating what happens on day two &mdash; why the platform is built the way it is, how to recover when things go wrong, and what is deliberately out of scope.
                 </p>
             </div>
-            <div class="max-w-4xl mx-auto">
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- ADRs -->
+                <div class="bg-gray-50 p-6 rounded-xl border flex flex-col">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">53 Architecture Decisions</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Why It Is Built This Way</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-700 flex-1">
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0002-hand-written-oidc-provider/" class="text-primary font-medium hover:underline">0002: Hand-written OIDC provider</a>
+                            <span class="text-gray-600"> &mdash; why we own every token claim instead of wrapping a library.</span>
+                        </li>
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0007-no-foreign-keys/" class="text-primary font-medium hover:underline">0007: No foreign keys on transactional tables</a>
+                            <span class="text-gray-600"> &mdash; avoiding lock contention and online migration traps.</span>
+                        </li>
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0051-sign-the-received-bytes/" class="text-primary font-medium hover:underline">0051: Sign the received bytes; never re-serialise</a>
+                            <span class="text-gray-600"> &mdash; eliminating subtle cross-language signature drift.</span>
+                        </li>
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0014-router-is-a-poller/" class="text-primary font-medium hover:underline">0014: Why the router is a poller</a>
+                            <span class="text-gray-600"> &mdash; predictable back-pressure over push fan-out.</span>
+                        </li>
+                    </ul>
+                    <a href="https://docs.flowcatalyst.tech/decisions/" class="mt-5 text-sm text-primary font-medium hover:underline">Browse all 53 decision records &rarr;</a>
+                </div>
+
+                <!-- Operations & Security -->
+                <div class="bg-gray-50 p-6 rounded-xl border flex flex-col">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Production Operations</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Runbooks, Security &amp; DR</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-700 flex-1">
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/operations/runbooks/stuck-dispatch-jobs/" class="text-primary font-medium hover:underline">Incident runbooks</a>
+                            <span class="text-gray-600"> &mdash; <a href="https://docs.flowcatalyst.tech/operations/runbooks/stuck-dispatch-jobs/" class="underline hover:text-primary">stuck jobs</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/pool-draining-slowly/" class="underline hover:text-primary">slow-draining pools</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/leader-failover/" class="underline hover:text-primary">leader failover</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/key-rotation/" class="underline hover:text-primary">key rotation</a>.</span>
+                        </li>
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/platform/security/" class="text-primary font-medium hover:underline">Security model</a>
+                            <span class="text-gray-600"> &amp; </span>
+                            <a href="https://docs.flowcatalyst.tech/operations/security-hardening/" class="text-primary font-medium hover:underline">hardening checklist</a>
+                            <span class="text-gray-600"> &mdash; tokens, signing keys, CSRF, outbound guard, field devices.</span>
+                        </li>
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/operations/backup-and-dr/" class="text-primary font-medium hover:underline">Backup &amp; disaster recovery</a>
+                            <span class="text-gray-600"> &mdash; PostgreSQL backups, key material, and restore order.</span>
+                        </li>
+                        <li>
+                            <a href="https://docs.flowcatalyst.tech/operations/upgrades/" class="text-primary font-medium hover:underline">Upgrades &amp; database operations</a>
+                            <span class="text-gray-600"> &mdash; zero-extension PostgreSQL schema discipline.</span>
+                        </li>
+                    </ul>
+                    <a href="https://docs.flowcatalyst.tech/operations/" class="mt-5 text-sm text-primary font-medium hover:underline">All operations guides &rarr;</a>
+                </div>
+
+                <!-- Deliberate Scope & Honest Maturity -->
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-200 flex flex-col">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Clear Boundaries</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">What It Deliberately Is Not</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-700 flex-1">
+                        <li>
+                            <strong class="text-gray-900">Not a raw streaming broker.</strong>
+                            Apps publish and receive over HTTP; for high-volume internal telemetry streams, use Kafka or NATS directly.
+                        </li>
+                        <li>
+                            <strong class="text-gray-900">Not a workflow engine.</strong>
+                            It routes events and fires schedules; orchestrate complex sagas via process managers subscribing to events.
+                        </li>
+                        <li>
+                            <strong class="text-gray-900">Not schema-enforced at ingest.</strong>
+                            Acts as an event, API, and process registry for discovery and tooling without blocking ingestion.
+                        </li>
+                    </ul>
+                    <div class="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                        <a href="https://docs.flowcatalyst.tech/overview/maturity/" class="text-primary font-medium hover:underline">Honest status &amp; maturity &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Application Frameworks & UI Kits -->
+    <section id="frameworks" class="py-16 bg-gray-50 border-b scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Companion frameworks</div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-3">
+                        Thin Application Frameworks for Go, Java 25, and Rust
+                    </h2>
+                    <p class="text-gray-600 mb-5 leading-relaxed">
+                        Building services beside FlowCatalyst? Our peer frameworks implement the same contracts and conformance vectors &mdash; one-transaction outbox use cases, tenant context, checked SQL, typed OpenAPI &amp; MCP operations, long-running jobs, field-level encryption, and shared server-rendered / Vue UI kits &mdash; without hiding the standard library.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 mb-4">
+                        <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
+                            Framework Docs
+                        </a>
+                        <a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="border border-primary text-primary px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors">
+                            UI Kit Gallery
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                        <a href="https://docs.flowcatalyst.tech/framework/status/" class="text-primary font-medium hover:underline">Status matrix &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/sdks/" class="text-primary font-medium hover:underline">Standalone SDKs (Go, Java, TS, PHP, Rust) &rarr;</a>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-xl border">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1.5">Go 1.27</div>
+                        <p class="text-sm text-gray-600">Built directly on <code class="bg-gray-100 px-1 rounded">net/http</code>, <code class="bg-gray-100 px-1 rounded">log/slog</code>, <code class="bg-gray-100 px-1 rounded">crypto/*</code>, and <code class="bg-gray-100 px-1 rounded">testing</code>, with <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, <code class="bg-gray-100 px-1 rounded">fwvet</code> guardrails, and templ + Datastar UI.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1.5">Java 25</div>
+                        <p class="text-sm text-gray-600">12 Maven modules on Vert.x 5 virtual threads, linear startup wiring, Error Prone + NullAway guardrails, JTE UI, and zero-Docker embedded PostgreSQL 18 tests.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border">
+                        <div class="font-mono text-sm text-primary font-semibold mb-1.5">Rust</div>
+                        <p class="text-sm text-gray-600">Peer workspace crates (<code class="bg-gray-100 px-1 rounded">fw-core</code> through <code class="bg-gray-100 px-1 rounded">fw-flowcatalyst</code>) sharing the same conformance vectors, typestate use cases, and compile-time checked SQL.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Quick Start & Self-Hosting Topologies -->
+    <section id="quick-start" class="py-16 bg-white border-b scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+                    Run Locally in One Process. Scale on Your Infrastructure.
+                </h2>
+                <p class="text-lg text-gray-600">
+                    <code class="bg-gray-100 px-1.5 py-0.5 rounded text-base">fcdev</code> runs the whole platform locally with embedded PostgreSQL &mdash; no Docker, no queue service, and no Redis. In production, PostgreSQL is the only required dependency; add Redis only when running multi-node HA.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto mb-12">
                 <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden">
-                    <div class="flex items-center px-4 py-3 bg-gray-800">
+                    <div class="flex items-center px-4 py-2.5 bg-gray-800">
                         <div class="flex space-x-2">
                             <div class="w-3 h-3 rounded-full bg-red-500"></div>
                             <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
                             <div class="w-3 h-3 rounded-full bg-green-500"></div>
                         </div>
-                        <span class="ml-4 text-gray-400 text-sm">terminal</span>
+                        <span class="ml-4 text-gray-400 text-xs font-mono">terminal</span>
                     </div>
-                    <div class="p-6 font-mono text-sm overflow-x-auto">
-                        <div class="text-gray-400 mb-2 whitespace-nowrap"># Install fcdev on macOS or Linux</div>
-                        <div class="text-green-400 mb-6 whitespace-nowrap">$ curl -fsSL https://raw.githubusercontent.com/flowcatalyst/flowcatalyst/main/install.sh | sh</div>
-
-                        <div class="text-gray-400 mb-2 whitespace-nowrap"># Or on Windows (PowerShell)</div>
-                        <div class="text-green-400 mb-6 whitespace-nowrap">&gt; irm https://raw.githubusercontent.com/flowcatalyst/flowcatalyst/main/install.ps1 | iex</div>
-
-                        <div class="text-gray-400 mb-2 whitespace-nowrap"># Start the platform, then open http://localhost:8080</div>
-                        <div class="text-green-400 mb-6">$ fcdev</div>
-
-                        <div class="text-gray-400 mb-2"># That's it. One process, running:</div>
-                        <div class="text-gray-300 space-y-1 ml-2">
-                            <div><span class="text-green-400">&#10003;</span> Platform API and web console</div>
-                            <div><span class="text-green-400">&#10003;</span> OAuth2/OIDC provider</div>
-                            <div><span class="text-green-400">&#10003;</span> Stream processor &amp; dispatch scheduler</div>
-                            <div><span class="text-green-400">&#10003;</span> Outbox processor &amp; router</div>
-                            <div><span class="text-green-400">&#10003;</span> Scheduled jobs &amp; function runner</div>
-                            <div><span class="text-green-400">&#10003;</span> Push gateway (SSE)</div>
-                            <div><span class="text-green-400">&#10003;</span> Read-only MCP server</div>
-                            <div><span class="text-green-400">&#10003;</span> Embedded PostgreSQL</div>
+                    <div class="p-5 font-mono text-sm overflow-x-auto space-y-3">
+                        <div>
+                            <div class="text-gray-400"># macOS / Linux (or PowerShell: irm .../install.ps1 | iex)</div>
+                            <div class="text-green-400 whitespace-nowrap">$ curl -fsSL https://raw.githubusercontent.com/flowcatalyst/flowcatalyst/main/install.sh | sh</div>
+                        </div>
+                        <div>
+                            <div class="text-gray-400"># Start API, OIDC, console, router, scheduler, push, MCP &amp; embedded Postgres on :8080</div>
+                            <div class="text-green-400">$ fcdev</div>
                         </div>
                     </div>
                 </div>
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
-                    <a href="https://docs.flowcatalyst.tech/start/install-fcdev/" class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                <div class="flex flex-wrap justify-center gap-3.5 mt-6">
+                    <a href="https://docs.flowcatalyst.tech/start/install-fcdev/" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
                         Quick Start Guide
                     </a>
-                    <a href="https://docs.flowcatalyst.tech/start/first-event/" class="border border-primary text-primary px-6 py-3 rounded-lg font-medium hover:bg-primary hover:text-white transition-colors">
+                    <a href="https://docs.flowcatalyst.tech/start/first-event/" class="border border-primary text-primary px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors">
                         Publish Your First Event
                     </a>
-                    <a href="https://docs.flowcatalyst.tech/framework/" class="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:border-primary hover:text-primary transition-colors">
-                        Application Frameworks (Go, Java &amp; Rust)
+                    <a href="https://docs.flowcatalyst.tech/start/first-service/" class="border border-gray-300 text-gray-700 px-5 py-2.5 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors">
+                        Build Your First Service
                     </a>
                 </div>
             </div>
+
+            <!-- 3 Deployment Topologies -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-6 rounded-xl border">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1.5">One Instance</h3>
+                    <p class="text-gray-600 text-sm">Run a single <code class="bg-white px-1 rounded border">fc-server</code> with every subsystem enabled. Needs only PostgreSQL, with no extensions.</p>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1.5">Split Tiers</h3>
+                    <p class="text-gray-600 text-sm">Run API, workers, router, push gateway, and function runners as separate instances of the same image, scaled independently.</p>
+                </div>
+                <div class="bg-orange-50 p-6 rounded-xl border border-orange-200">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1.5">High Availability</h3>
+                    <p class="text-gray-600 text-sm">Run two or more instances with Redis for leader election, and optionally offload the dispatch queue to AWS SQS FIFO or NATS JetStream.</p>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-sm mt-6">
+                Multi-arch container images at <code class="bg-gray-100 px-1 rounded">ghcr.io/flowcatalyst/fc-server</code>.
+                <a href="https://docs.flowcatalyst.tech/operations/topologies/" class="text-primary font-medium hover:underline">Read the deployment guide &rarr;</a>
+            </p>
         </div>
     </section>
 
-    <!-- Deployment Section -->
-    <section class="py-20 bg-white border-t">
+    <!-- 7. Governance, Maintenance, Security & Support -->
+    <section id="about" class="py-16 bg-gray-50 scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    Built for Self-Hosting
+            <div class="mb-8">
+                <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Project &amp; Governance</div>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900">
+                    Who Maintains It, How It's Used, and How to Reach Us
                 </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Deploy on your infrastructure. Your data stays with you.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 text-center">
-                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2">One Instance</h3>
-                    <p class="text-gray-600 text-sm">Run a single fc-server with every subsystem switched on. It needs nothing but a PostgreSQL database, with no extensions</p>
-                </div>
-                <div class="bg-blue-50 p-8 rounded-xl border border-blue-200 text-center">
-                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Split Tiers</h3>
-                    <p class="text-gray-600 text-sm">Run the API, workers, router, push gateway and function runner as separate instances of the same image, and scale each on its own</p>
-                </div>
-                <div class="bg-orange-50 p-8 rounded-xl border border-orange-200 text-center">
-                    <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-2">High Availability</h3>
-                    <p class="text-gray-600 text-sm">Run two or more instances with Redis leader election, and move the dispatch queue to AWS SQS FIFO or NATS JetStream when you want it off the database</p>
-                </div>
-            </div>
-            <div class="text-center mt-8">
-                <p class="text-gray-500 text-sm">Dispatch queue: the built-in PostgreSQL broker, AWS SQS FIFO, or NATS JetStream. Multi-arch container images are published at <code class="bg-gray-100 px-1 rounded">ghcr.io/flowcatalyst/fc-server</code> alongside a Dockerfile and example Docker Compose stack in the repository. <a href="https://docs.flowcatalyst.tech/operations/topologies/" class="text-primary font-medium hover:underline">Read the deployment guide.</a></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Architecture Section -->
-    <section id="architecture" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    One Place to Manage Everything
-                </h2>
-                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-                    A centralized control plane for applications, users, events, and operations.
-                </p>
-            </div>
-            <div class="bg-white p-6 rounded-lg border shadow-sm mb-6">
-                <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide text-center mb-4">The path of an event</div>
-                <div class="flex flex-wrap justify-center items-center gap-2 text-sm font-medium">
-                    <span class="bg-gray-100 text-gray-800 px-3 py-2 rounded">Your application</span>
-                    <span class="text-gray-400">&rarr;</span>
-                    <span class="bg-blue-100 text-blue-800 px-3 py-2 rounded">Platform API</span>
-                    <span class="text-gray-400">&rarr;</span>
-                    <span class="bg-blue-100 text-blue-800 px-3 py-2 rounded">Stream processor</span>
-                    <span class="text-gray-400">&rarr;</span>
-                    <span class="bg-blue-100 text-blue-800 px-3 py-2 rounded">Dispatch scheduler</span>
-                    <span class="text-gray-400">&rarr;</span>
-                    <span class="bg-amber-100 text-amber-800 px-3 py-2 rounded">Queue</span>
-                    <span class="text-gray-400">&rarr;</span>
-                    <span class="bg-blue-100 text-blue-800 px-3 py-2 rounded">Router</span>
-                    <span class="text-gray-400">&rarr;</span>
-                    <span class="bg-gray-100 text-gray-800 px-3 py-2 rounded">Your endpoint</span>
-                </div>
-                <p class="text-sm text-gray-600 text-center mt-4 max-w-4xl mx-auto">
-                    Your application publishes an event, usually through the SDK's transactional outbox. The stream processor creates one dispatch job for each matching subscription, the scheduler queues it on PostgreSQL, AWS SQS FIFO, or NATS JetStream, and the router applies each pool's concurrency, rate limit and ordering before the platform signs and delivers the webhook. All state lives in PostgreSQL.
-                </p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
-                            </svg>
-                        </span>
-                        Applications
-                    </h4>
-                    <p class="text-sm text-gray-600">Register the systems that publish and consume events. Each declares its event types, subscriptions and roles in code and syncs them on deploy</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-amber-100 text-amber-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                            </svg>
-                        </span>
-                        Event Types
-                    </h4>
-                    <p class="text-sm text-gray-600">Four-part codes with a JSON Schema and versions, used to route events and to filter them in the console</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-teal-100 text-teal-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
-                            </svg>
-                        </span>
-                        Subscriptions
-                    </h4>
-                    <p class="text-sm text-gray-600">Bind event types to an endpoint, with an ordering mode, retries, a timeout and a dispatch pool</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-green-100 text-green-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                            </svg>
-                        </span>
-                        Users & Roles
-                    </h4>
-                    <p class="text-sm text-gray-600">Role-based access control with four-segment permissions, delegable to a client's own administrators</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                            </svg>
-                        </span>
-                        Clients
-                    </h4>
-                    <p class="text-sm text-gray-600">Tenants with their own users, scoped events and subscriptions, and the applications they are entitled to</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                            </svg>
-                        </span>
-                        Dispatch Jobs
-                    </h4>
-                    <p class="text-sm text-gray-600">One delivery each: watch its status, read every attempt, then requeue, cancel or complete it</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-rose-100 text-rose-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-                            </svg>
-                        </span>
-                        Dispatch Pools
-                    </h4>
-                    <p class="text-sm text-gray-600">Delivery budgets that cap concurrency and rate, so one slow or flooded consumer cannot starve the rest</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-cyan-100 text-cyan-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                        </span>
-                        Scheduled Jobs
-                    </h4>
-                    <p class="text-sm text-gray-600">Pause, resume and fire jobs by hand, and inspect every run and its log</p>
-                </div>
-                <div class="bg-white p-6 rounded-lg border shadow-sm">
-                    <h4 class="font-semibold text-gray-900 mb-3 flex items-center">
-                        <span class="w-8 h-8 bg-slate-100 text-slate-600 rounded flex items-center justify-center mr-3 text-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                            </svg>
-                        </span>
-                        Audit Log &amp; MCP
-                    </h4>
-                    <p class="text-sm text-gray-600">Every administrative action and login attempt recorded, plus a read-only MCP server for AI assistants to inspect schemas and specs</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Use Cases Section -->
-    <section class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-14">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    Built For
-                </h2>
-                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
-                    Organisations that run real operational systems across multiple services, clients, and partners &mdash; and want one controlled, observable foundation underneath all of them.
-                </p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="text-center p-6">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 mb-2">Business Service Companies</h3>
-                    <p class="text-sm text-gray-600">Operations serving many business clients &mdash; logistics, field services, fulfillment &mdash; with Anchor/Partner/Client tenancy, customer portals, and field-worker sign-in</p>
+                <div class="bg-white p-6 rounded-xl border">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Maintainer &amp; License</h3>
+                    <p class="text-sm text-gray-600">
+                        Created and maintained by <strong>Andrew Graaff (Belac)</strong>. Open source under the <strong>Apache 2.0</strong> license &mdash; self-host, fork, or inspect without vendor lock-in.
+                    </p>
                 </div>
-                <div class="text-center p-6">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 mb-2">Centrally Managed Internal Platforms</h3>
-                    <p class="text-sm text-gray-600">One controlled, observable backbone across internal services: shared identity, permissions, event routing, schedules, feature flags, and audit trails</p>
+                <div class="bg-white p-6 rounded-xl border">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Production Status</h3>
+                    <p class="text-sm text-gray-600">
+                        Message routing and OIDC identity are running in production on real multi-tenant operational workloads; the dispatch scheduler and five new applications are currently in staging.
+                    </p>
                 </div>
-                <div class="text-center p-6">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 mb-2">Partner &amp; ERP Integration Hubs</h3>
-                    <p class="text-sm text-gray-600">Ingest files, queues, and APIs from ERPs and suppliers on one side, and deliver ordered, rate-limited, signed webhooks to partners on the other</p>
+                <div class="bg-white p-6 rounded-xl border">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Security Disclosure</h3>
+                    <p class="text-sm text-gray-600">
+                        Report vulnerabilities privately via <a href="https://github.com/flowcatalyst/flowcatalyst/security/advisories/new" target="_blank" rel="noopener" class="text-primary hover:underline">GitHub Security Advisories</a> or <a href="mailto:andrew@belac.io" class="text-primary hover:underline">andrew@belac.io</a> (48-hour acknowledgement). See <a href="https://github.com/flowcatalyst/flowcatalyst/blob/main/SECURITY.md" target="_blank" rel="noopener" class="text-primary hover:underline">SECURITY.md</a>.
+                    </p>
                 </div>
-                <div class="text-center p-6">
-                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="font-semibold text-gray-900 mb-2">Small Teams &amp; AI-Assisted Engineering</h3>
-                    <p class="text-sm text-gray-600">Lean teams &mdash; and coding agents &mdash; building cohesive services fast with one standard pattern, built-in MCP inspection, and a single-binary platform</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                    About FlowCatalyst
-                </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    FlowCatalyst is designed to be the foundation you build your platform on.
-                    Instead of stitching together identity, events, webhooks, and admin UIs from
-                    different sources, get everything in one cohesive package.
-                </p>
-            </div>
-            <div class="bg-white p-8 rounded-xl shadow-sm border">
-                <div class="grid md:grid-cols-2 gap-8 items-center">
-                    <div>
-                        <h3 class="text-2xl font-semibold text-gray-900 mb-4">Open Source</h3>
-                        <p class="text-gray-600 mb-6">
-                            FlowCatalyst is open source under the Apache 2.0 license.
-                            Run it on your infrastructure, customize it to your needs,
-                            and never worry about vendor lock-in.
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-4">
-                            <a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors inline-block text-center">
-                                View on GitHub
-                            </a>
-                            <a href="mailto:andrew@belac.io" class="border border-primary text-primary px-6 py-3 rounded-lg hover:bg-primary hover:text-white transition-colors inline-block text-center">
-                                Contact Us
-                            </a>
-                        </div>
-                    </div>
-                    <div class="text-center">
-                        <img src="logopack/icon-transparent.png" alt="FlowCatalyst Icon" class="h-32 mx-auto">
-                    </div>
+                <div class="bg-white p-6 rounded-xl border">
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Versioning &amp; Support</h3>
+                    <p class="text-sm text-gray-600">
+                        Active pre-1.0 development on <code class="bg-gray-100 px-1 rounded">main</code>; API compatibility is tracked by the <a href="https://docs.flowcatalyst.tech/decisions/0003-openapi-lockfile-is-the-compat-authority/" class="text-primary hover:underline">OpenAPI lockfile</a>. Check <a href="https://docs.flowcatalyst.tech/overview/maturity/" class="text-primary hover:underline">status &amp; maturity</a> for each subsystem.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12">
+    <footer class="bg-gray-900 text-white py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-8">
-                <div>
-                    <img src="logopack/logo-horizontal-transparent-bw.png" alt="FlowCatalyst" class="h-8 mb-4 filter brightness-0 invert">
-                    <p class="text-gray-300 mb-4">
-                        The platform foundation for event-driven applications. Events, webhooks and identity on one platform.
+            <div class="grid md:grid-cols-4 gap-8 text-sm">
+                <div class="md:col-span-2">
+                    <img src="logopack/logo-horizontal-transparent-bw.png" alt="FlowCatalyst" class="h-8 mb-3 filter brightness-0 invert">
+                    <p class="text-gray-300 max-w-md">
+                        Open-source, self-hosted platform foundation for multi-tenant, event-driven business applications. Apache 2.0. Maintained by Andrew Graaff (Belac).
                     </p>
                 </div>
                 <div>
-                    <h4 class="text-lg font-semibold mb-4">Platform</h4>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
-                        <li><a href="#getting-started" class="hover:text-white transition-colors">Getting Started</a></li>
-                        <li><a href="#architecture" class="hover:text-white transition-colors">Architecture</a></li>
-                        <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                    <h4 class="font-semibold mb-3 text-white">Documentation</h4>
+                    <ul class="space-y-1.5 text-gray-300">
+                        <li><a href="https://docs.flowcatalyst.tech/" class="hover:text-white transition-colors">Docs Home</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/decisions/" class="hover:text-white transition-colors">Architecture Decisions (53)</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/operations/" class="hover:text-white transition-colors">Operations &amp; Runbooks</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/platform/security/" class="hover:text-white transition-colors">Security Model</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/overview/maturity/" class="hover:text-white transition-colors">Status &amp; Maturity</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" class="hover:text-white transition-colors">Platform GitHub</a></li>
-                        <li><a href="https://github.com/flowcatalyst/framework" target="_blank" class="hover:text-white transition-colors">Framework GitHub</a></li>
-                        <li><a href="https://docs.flowcatalyst.tech/" class="hover:text-white transition-colors">Documentation</a></li>
-                        <li><a href="https://docs.flowcatalyst.tech/framework/" class="hover:text-white transition-colors">Application Frameworks</a></li>
+                    <h4 class="font-semibold mb-3 text-white">Project</h4>
+                    <ul class="space-y-1.5 text-gray-300">
+                        <li><a href="https://github.com/flowcatalyst/flowcatalyst" target="_blank" rel="noopener" class="hover:text-white transition-colors">Platform GitHub</a></li>
+                        <li><a href="https://github.com/flowcatalyst/framework" target="_blank" rel="noopener" class="hover:text-white transition-colors">Framework GitHub</a></li>
                         <li><a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="hover:text-white transition-colors">UI Kit Gallery</a></li>
-                        <li><a href="https://github.com/flowcatalyst/flowcatalyst/releases" target="_blank" class="hover:text-white transition-colors">Releases</a></li>
-                        <li><a href="https://github.com/flowcatalyst/flowcatalyst/issues" target="_blank" class="hover:text-white transition-colors">Issues</a></li>
-                        <li><a href="mailto:andrew@belac.io" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="https://github.com/flowcatalyst/flowcatalyst/blob/main/SECURITY.md" target="_blank" rel="noopener" class="hover:text-white transition-colors">Security Policy</a></li>
+                        <li><a href="mailto:andrew@belac.io" class="hover:text-white transition-colors">andrew@belac.io</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
-                <p>&copy; 2026 FlowCatalyst. Open source platform for business domain oriented event-driven applications.</p>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-xs text-gray-400">
+                &copy; 2026 FlowCatalyst &middot; Apache 2.0 &middot; Maintained by Andrew Graaff (Belac)
             </div>
         </div>
     </footer>
@@ -1292,27 +774,19 @@ reply.code(200).send();</code></pre>
         })();
 
         document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenu.classList.toggle('hidden');
+            document.getElementById('mobile-menu').classList.toggle('hidden');
         });
-
-        // Close mobile menu when clicking on links
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
+        document.querySelectorAll('#mobile-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
                 document.getElementById('mobile-menu').classList.add('hidden');
             });
         });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                var target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
