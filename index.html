@@ -242,7 +242,7 @@
                         </span>
                         <div>
                             <h2 class="text-sm font-semibold text-white">Domain-Aware OAuth2 / OIDC Identity</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Integrated with clients, applications, roles, and permissions &mdash; plus Entra/Google/OIDC federation, passkeys, 2FA, service accounts, and separate Customer Portal and Field-Worker planes.</p>
+                            <p class="text-sm text-gray-300 mt-0.5">Integrated with clients, applications, roles, and permissions &mdash; with Entra/Google/OIDC federation, passkeys, 2FA, opaque server-side browser sessions, opt-in ML-DSA-65 post-quantum access tokens, and separate Portal and Field-Worker planes.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -260,7 +260,7 @@
                         </span>
                         <div>
                             <h2 class="text-sm font-semibold text-white">Operator Console, Audit &amp; MCP</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Searchable events, dispatch jobs, and attempts with one-click or bulk requeue, full administrative audit logs, Prometheus metrics, and a read-only MCP server.</p>
+                            <p class="text-sm text-gray-300 mt-0.5">Date-bounded event and dispatch-job lists with declared key search, subscription replay, bulk requeue, PostgreSQL partition health, cryptographically signed audit/usage exports, Prometheus metrics, and a read-only MCP server.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -277,8 +277,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Data Ingestion (Apache Camel)</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Pull or receive from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP pushes with leases, payload splitting, and failure pacing straight into events or jobs.</p>
+                            <h2 class="text-sm font-semibold text-white">Data Ingestion &amp; File Signing</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Pull or receive from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP with leases, splitting, failure pacing, and fail-closed inbound signature verification (fc-file-sig/v1 hybrid ML-DSA-65, SAP CMS/PKCS#7, and OpenPGP).</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -296,7 +296,7 @@
                         </span>
                         <div>
                             <h2 class="text-sm font-semibold text-white">Feature Flags, Config &amp; Encrypted Secrets</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Typed BOOL and ENUM flags with targeting, percentage rollouts, and kill switches, alongside global/per-client config and encrypted secrets with audited reveals.</p>
+                            <p class="text-sm text-gray-300 mt-0.5">Typed BOOL and closed ENUM flags with targeting, percentage rollouts, kill switches, live SSE watch, and delegated client overrides, alongside global/per-client config and encrypted secrets with audited reveals.</p>
                         </div>
                     </div>
                 </div>
@@ -519,7 +519,7 @@ reply.code(200).send();</code></pre>
                             <a href="https://docs.flowcatalyst.tech/platform/security/" class="text-primary font-medium hover:underline">Security model</a>
                             <span class="text-gray-600"> &amp; </span>
                             <a href="https://docs.flowcatalyst.tech/operations/security-hardening/" class="text-primary font-medium hover:underline">hardening checklist</a>
-                            <span class="text-gray-600"> &mdash; tokens, signing keys, CSRF, outbound guard, field devices.</span>
+                            <span class="text-gray-600"> &mdash; opaque sessions, opt-in ML-DSA-65 tokens, file signing, CSRF, outbound guard, field devices.</span>
                         </li>
                         <li>
                             <a href="https://docs.flowcatalyst.tech/operations/backup-and-dr/" class="text-primary font-medium hover:underline">Backup &amp; disaster recovery</a>
