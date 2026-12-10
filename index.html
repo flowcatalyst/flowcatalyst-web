@@ -91,6 +91,47 @@
             background: rgba(255, 255, 255, 0.18);
             color: #ffffff;
         }
+        .fc-lang-tabs {
+            display: inline-flex;
+            gap: 2px;
+            padding: 3px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .fc-lang-tabs button {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.72rem;
+            line-height: 1.25;
+            color: #9fb3c8;
+            transition: background-color 120ms ease, color 120ms ease;
+        }
+        .fc-lang-tabs button:hover { color: #ffffff; }
+        .fc-lang-tabs button[aria-selected='true'] {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+        /* Syntax highlighting (Night Owl palette, matching docs.flowcatalyst.tech) */
+        .fc-code { color: #d6deeb; }
+        .sh-cm { color: #7f9bb3; font-style: italic; }
+        .sh-kw { color: #c792ea; }
+        .sh-kwi { color: #c792ea; font-style: italic; }
+        .sh-fn { color: #82aaff; }
+        .sh-fni { color: #82aaff; font-style: italic; }
+        .sh-str { color: #ecc48d; }
+        .sh-p { color: #d9f5dd; }
+        .sh-op { color: #7fdbca; }
+        .sh-var { color: #c5e478; }
+        .sh-ty { color: #ffcb8b; }
+        .sh-num { color: #f78c6c; }
+        .sh-c { color: #ff5874; }
+        .sh-m { color: #bec5d4; }
+        .sh-y { color: #faf39f; font-style: italic; }
+        .sh-t { color: #baebe2; }
+        .sh-ti { color: #baebe2; font-style: italic; }
+        .sh-i { font-style: italic; }
+        .sh-r { color: #d3423e; }
     </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -212,7 +253,7 @@
                         Read the Docs
                     </a>
                     <a href="https://docs.flowcatalyst.tech/decisions/" class="text-primary font-medium text-base px-3 py-2 hover:underline">
-                        53 Architecture Decisions &rarr;
+                        52 Architecture Decisions &rarr;
                     </a>
                 </div>
                 <p class="mt-6 text-sm text-gray-500">
@@ -251,7 +292,7 @@
                         </span>
                         <div>
                             <h2 class="text-sm font-semibold text-white">Application Frameworks &amp; SDKs</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Start new services fast with Go, Java 25, and Rust frameworks and shared UI kits, or plug existing apps in with Go, Java, TypeScript, Laravel, and Rust SDKs.</p>
+                            <p class="text-sm text-gray-300 mt-0.5">Start new services fast with Go, Java 25, and Rust frameworks and shared UI kits, or plug existing services in with Go, Java, Rust, TypeScript, Laravel, and Python SDKs.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -269,7 +310,7 @@
                         </span>
                         <div>
                             <h2 class="text-sm font-semibold text-white">Serverless Functions &amp; Schedules</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Run versioned TypeScript, Go, Rust, or Java functions on events, webhooks, or HA cron schedules &mdash; no extra servers to manage.</p>
+                            <p class="text-sm text-gray-300 mt-0.5">Run versioned Go, Java, Rust, or TypeScript functions on events, webhooks, or HA cron schedules &mdash; no extra servers to manage.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -319,7 +360,9 @@
             <!-- Event Path -->
             <div class="bg-gray-50 p-5 rounded-xl border mb-8">
                 <div class="flex flex-wrap justify-center items-center gap-2 text-sm font-medium">
-                    <span class="bg-white border text-gray-800 px-3 py-1.5 rounded">Your application</span>
+                    <span class="bg-white border text-gray-800 px-3 py-1.5 rounded">Your service</span>
+                    <span class="text-gray-400">&rarr;</span>
+                    <span class="bg-white border text-gray-800 px-3 py-1.5 rounded">Outbox</span>
                     <span class="text-gray-400">&rarr;</span>
                     <span class="bg-blue-100 text-blue-800 px-3 py-1.5 rounded">Platform API</span>
                     <span class="text-gray-400">&rarr;</span>
@@ -337,47 +380,178 @@
 
             <!-- Code -->
             <div class="grid lg:grid-cols-2 gap-6 items-stretch">
-                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden flex flex-col">
-                    <div class="flex items-center px-4 py-3 bg-gray-800">
-                        <span class="text-gray-200 text-sm font-medium">1. Publish: order and event commit together</span>
-                        <span class="ml-auto text-gray-400 text-xs font-mono">TypeScript</span>
+                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden flex flex-col border border-gray-700" data-code-card="publish">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-gray-800 border-b border-gray-700">
+                        <span class="text-gray-200 text-sm font-medium">1. Publish: order &amp; event commit together</span>
+                        <div class="fc-lang-tabs" role="tablist" aria-label="1. Publish: order &amp; event commit together">
+                            <button type="button" role="tab" id="tab-publish-go" aria-controls="panel-publish-go" aria-selected="true" tabindex="0" data-lang="go" title="Go">Go</button>
+                            <button type="button" role="tab" id="tab-publish-java" aria-controls="panel-publish-java" aria-selected="false" tabindex="-1" data-lang="java" title="Java 25">Java</button>
+                            <button type="button" role="tab" id="tab-publish-rust" aria-controls="panel-publish-rust" aria-selected="false" tabindex="-1" data-lang="rust" title="Rust">Rust</button>
+                            <button type="button" role="tab" id="tab-publish-ts" aria-controls="panel-publish-ts" aria-selected="false" tabindex="-1" data-lang="ts" title="TypeScript">TS</button>
+                            <button type="button" role="tab" id="tab-publish-php" aria-controls="panel-publish-php" aria-selected="false" tabindex="-1" data-lang="php" title="PHP (Laravel)">PHP</button>
+                        </div>
                     </div>
-                    <pre class="p-5 text-sm text-gray-100 overflow-x-auto leading-relaxed flex-1"><code>await driver.withTransaction(async (tx) =&gt; {
-  await tx.query(
-    "UPDATE orders SET status = 'placed' WHERE id = $1",
+                    <pre id="panel-publish-go" role="tabpanel" aria-labelledby="tab-publish-go" data-lang="go" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1"><code><span class="sh-var">tx</span>, <span class="sh-var">err</span> <span class="sh-kw">:=</span> <span class="sh-var">db</span>.<span class="sh-fni">BeginTx</span>(<span class="sh-var">ctx</span>, <span class="sh-c">nil</span>)
+<span class="sh-kwi">if</span> <span class="sh-var">err</span> <span class="sh-kw">!=</span> <span class="sh-c">nil</span> {
+    <span class="sh-kwi">return</span> <span class="sh-var">err</span>
+}
+<span class="sh-kwi">defer</span> <span class="sh-var">tx</span>.<span class="sh-fni">Rollback</span>()
+
+<span class="sh-var">_</span>, <span class="sh-var">err</span> <span class="sh-kw">=</span> <span class="sh-var">tx</span>.<span class="sh-fni">ExecContext</span>(<span class="sh-var">ctx</span>,
+    <span class="sh-p">"</span><span class="sh-str">UPDATE orders SET status = 'placed' WHERE id = $1</span><span class="sh-p">"</span>, <span class="sh-var">orderID</span>)
+<span class="sh-kwi">if</span> <span class="sh-var">err</span> <span class="sh-kw">!=</span> <span class="sh-c">nil</span> {
+    <span class="sh-kwi">return</span> <span class="sh-var">err</span>
+}
+
+<span class="sh-cm">// Written to the outbox in the same transaction</span>
+<span class="sh-var">event</span> <span class="sh-kw">:=</span> <span class="sh-fni">NewOrderPlaced</span>(<span class="sh-var">ec</span>, <span class="sh-var">orderID</span>) <span class="sh-cm">// orders:sales:order:placed</span>
+<span class="sh-kwi">if</span> <span class="sh-var">err</span> <span class="sh-kw">:=</span> <span class="sh-var">writer</span>.<span class="sh-fni">WriteEvent</span>(<span class="sh-var">ctx</span>, <span class="sh-var">tx</span>, <span class="sh-var">event</span>); <span class="sh-var">err</span> <span class="sh-kw">!=</span> <span class="sh-c">nil</span> {
+    <span class="sh-kwi">return</span> <span class="sh-var">err</span>
+}
+<span class="sh-kwi">return</span> <span class="sh-var">tx</span>.<span class="sh-fni">Commit</span>()</code></pre>
+                    <pre id="panel-publish-java" role="tabpanel" aria-labelledby="tab-publish-java" data-lang="java" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-var">driver</span>.<span class="sh-fni">withTransaction</span><span class="sh-p">(</span>tx <span class="sh-kw">-&gt;</span> {
+    <span class="sh-var">orders</span>.<span class="sh-fni">markPlaced</span><span class="sh-p">(</span>(Connection) tx, orderId<span class="sh-p">)</span>;
+
+    <span class="sh-cm">// Written to the outbox in the same transaction</span>
+    <span class="sh-var">outbox</span>.<span class="sh-fni">createEvent</span><span class="sh-p">(</span>
+        <span class="sh-kw">CreateEventDto</span>
+            .<span class="sh-fni">create</span><span class="sh-p">("</span><span class="sh-str">orders:sales:order:placed</span><span class="sh-p">"</span>,
+                <span class="sh-var">Map</span>.<span class="sh-fni">of</span><span class="sh-p">("</span><span class="sh-str">orderId</span><span class="sh-p">"</span>, orderId<span class="sh-p">))</span>
+            .<span class="sh-fni">withMessageGroup</span><span class="sh-p">("</span><span class="sh-str">sales:order:</span><span class="sh-p">"</span> <span class="sh-kw">+</span> orderId<span class="sh-p">)</span>
+            .<span class="sh-fni">withClientCode</span><span class="sh-p">("</span><span class="sh-str">acme</span><span class="sh-p">")</span>,
+        tx
+    <span class="sh-p">)</span>;
+    <span class="sh-kwi">return</span> <span class="sh-fn">null</span>;
+}<span class="sh-p">)</span>;</code></pre>
+                    <pre id="panel-publish-rust" role="tabpanel" aria-labelledby="tab-publish-rust" data-lang="rust" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-kw">let</span> <span class="sh-kwi">mut</span> <span class="sh-var">tx</span> <span class="sh-kw">=</span> <span class="sh-var">pool</span><span class="sh-op">.</span><span class="sh-fni">begin</span>()<span class="sh-op">.</span><span class="sh-kwi">await</span><span class="sh-op">?</span>;
+sqlx<span class="sh-op">::</span><span class="sh-fni">query</span>(<span class="sh-p">"</span><span class="sh-str">UPDATE orders SET status = 'placed' WHERE id = $1</span><span class="sh-p">"</span>)
+    <span class="sh-op">.</span><span class="sh-fni">bind</span>(<span class="sh-var">order_id</span>)
+    <span class="sh-op">.</span><span class="sh-fni">execute</span>(<span class="sh-op">&amp;</span><span class="sh-kwi">mut</span> <span class="sh-op">*</span><span class="sh-var">tx</span>)<span class="sh-op">.</span><span class="sh-kwi">await</span><span class="sh-op">?</span>;
+
+<span class="sh-cm">// Written to the outbox in the same transaction</span>
+<span class="sh-kw">let</span> <span class="sh-var">event</span> <span class="sh-kw">=</span> CreateEventDto<span class="sh-op">::</span><span class="sh-fni">new</span>(
+    <span class="sh-p">"</span><span class="sh-str">orders:sales:order:placed</span><span class="sh-p">"</span>, <span class="sh-op">&amp;</span><span class="sh-var">payload</span>,
+)<span class="sh-op">?</span>
+    <span class="sh-op">.</span><span class="sh-fni">message_group</span>(<span class="sh-fni">format!</span>(<span class="sh-p">"</span><span class="sh-str">sales:order:{order_id}</span><span class="sh-p">"</span>))
+    <span class="sh-op">.</span><span class="sh-fni">client_code</span>(<span class="sh-p">"</span><span class="sh-str">acme</span><span class="sh-p">"</span>);
+
+<span class="sh-kw">let</span> <span class="sh-var">row</span> <span class="sh-kw">=</span> <span class="sh-var">outbox</span><span class="sh-op">.</span><span class="sh-fni">prepare_event</span>(<span class="sh-op">&amp;</span><span class="sh-var">event</span>)<span class="sh-op">?</span>;
+<span class="sh-var">driver</span><span class="sh-op">.</span><span class="sh-fni">insert_in</span>(<span class="sh-op">&amp;</span><span class="sh-kwi">mut</span> <span class="sh-var">tx</span>, <span class="sh-op">&amp;</span>[<span class="sh-var">row</span>])<span class="sh-op">.</span><span class="sh-kwi">await</span><span class="sh-op">?</span>;
+<span class="sh-var">tx</span><span class="sh-op">.</span><span class="sh-fni">commit</span>()<span class="sh-op">.</span><span class="sh-kwi">await</span><span class="sh-op">?</span>;</code></pre>
+                    <pre id="panel-publish-ts" role="tabpanel" aria-labelledby="tab-publish-ts" data-lang="ts" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-kwi">await</span> driver<span class="sh-kwi">.</span><span class="sh-fni">withTransaction</span>(<span class="sh-kwi">async</span> <span class="sh-p">(</span>tx<span class="sh-p">)</span> <span class="sh-kw">=&gt;</span> {
+  <span class="sh-kwi">await</span> tx<span class="sh-kwi">.</span><span class="sh-fni">query</span>(
+    <span class="sh-p">"</span><span class="sh-str">UPDATE orders SET status = 'placed' WHERE id = $1</span><span class="sh-p">"</span>,
     [orderId],
   );
 
-  // Written to the outbox in the same transaction
-  await outbox.createEvent(
+  <span class="sh-cm">// Written to the outbox in the same transaction</span>
+  <span class="sh-kwi">await</span> outbox<span class="sh-kwi">.</span><span class="sh-fni">createEvent</span>(
     CreateEventDto
-      .create("orders:sales:order:placed", { orderId })
-      .withMessageGroup(`sales:order:${orderId}`),
+      <span class="sh-kwi">.</span><span class="sh-fni">create</span>(<span class="sh-p">"</span><span class="sh-str">orders:sales:order:placed</span><span class="sh-p">"</span>, { orderId })
+      <span class="sh-kwi">.</span><span class="sh-fni">withMessageGroup</span>(`<span class="sh-str">sales:order:</span><span class="sh-r">${</span>orderId<span class="sh-r">}</span>`)
+      <span class="sh-kwi">.</span><span class="sh-fni">withClientCode</span>(<span class="sh-p">"</span><span class="sh-str">acme</span><span class="sh-p">"</span>),
     tx,
   );
 });</code></pre>
+                    <pre id="panel-publish-php" role="tabpanel" aria-labelledby="tab-publish-php" data-lang="php" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-ty">DB</span><span class="sh-op">::</span><span class="sh-fni">transaction</span>(<span class="sh-kw">function</span> <span class="sh-p">()</span> <span class="sh-kw">use</span> <span class="sh-p">(</span><span class="sh-m">$order</span><span class="sh-p">)</span> {
+    <span class="sh-m">$order</span><span class="sh-op">-&gt;</span><span class="sh-fni">update</span>([<span class="sh-p">'</span><span class="sh-str">status</span><span class="sh-p">'</span> <span class="sh-op">=&gt;</span> <span class="sh-p">'</span><span class="sh-str">placed</span><span class="sh-p">'</span>]);
+
+    <span class="sh-cm">// Written to the outbox in the same transaction</span>
+    <span class="sh-ty">Outbox</span><span class="sh-op">::</span><span class="sh-fni">createEvent</span>(
+        <span class="sh-ty">CreateEventDto</span><span class="sh-op">::</span><span class="sh-fni">create</span>(
+            type: <span class="sh-p">'</span><span class="sh-str">orders:sales:order:placed</span><span class="sh-p">'</span>,
+            data: [<span class="sh-p">'</span><span class="sh-str">orderId</span><span class="sh-p">'</span> <span class="sh-op">=&gt;</span> <span class="sh-m">$order</span><span class="sh-op">-&gt;</span><span class="sh-m">id</span>],
+        )
+            <span class="sh-op">-&gt;</span><span class="sh-fni">withMessageGroup</span>(<span class="sh-p">"</span><span class="sh-str">sales:order:{</span><span class="sh-m">$order</span><span class="sh-op">-&gt;</span><span class="sh-m">id</span><span class="sh-str">}</span><span class="sh-p">"</span>)
+            <span class="sh-op">-&gt;</span><span class="sh-fni">withClientCode</span>(<span class="sh-p">'</span><span class="sh-str">acme</span><span class="sh-p">'</span>)
+    );
+});</code></pre>
                 </div>
-                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden flex flex-col">
-                    <div class="flex items-center px-4 py-3 bg-gray-800">
-                        <span class="text-gray-200 text-sm font-medium">2. Receive: verify raw bytes, deduplicate by job ID</span>
-                        <span class="ml-auto text-gray-400 text-xs font-mono">TypeScript</span>
+                <div class="bg-gray-900 rounded-xl shadow-lg overflow-hidden flex flex-col border border-gray-700" data-code-card="receive">
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-gray-800 border-b border-gray-700">
+                        <span class="text-gray-200 text-sm font-medium">2. Receive: verify raw bytes &amp; deduplicate</span>
+                        <div class="fc-lang-tabs" role="tablist" aria-label="2. Receive: verify raw bytes &amp; deduplicate">
+                            <button type="button" role="tab" id="tab-receive-go" aria-controls="panel-receive-go" aria-selected="false" tabindex="-1" data-lang="go" title="Go">Go</button>
+                            <button type="button" role="tab" id="tab-receive-java" aria-controls="panel-receive-java" aria-selected="true" tabindex="0" data-lang="java" title="Java 25">Java</button>
+                            <button type="button" role="tab" id="tab-receive-rust" aria-controls="panel-receive-rust" aria-selected="false" tabindex="-1" data-lang="rust" title="Rust">Rust</button>
+                            <button type="button" role="tab" id="tab-receive-ts" aria-controls="panel-receive-ts" aria-selected="false" tabindex="-1" data-lang="ts" title="TypeScript">TS</button>
+                            <button type="button" role="tab" id="tab-receive-php" aria-controls="panel-receive-php" aria-selected="false" tabindex="-1" data-lang="php" title="PHP (Laravel)">PHP</button>
+                        </div>
                     </div>
-                    <pre class="p-5 text-sm text-gray-100 overflow-x-auto leading-relaxed flex-1"><code>// Verify the exact received bytes before JSON parsing.
-verifyDeliverySignature({
+                    <pre id="panel-receive-go" role="tabpanel" aria-labelledby="tab-receive-go" data-lang="go" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-cm">// Verify the exact received bytes before JSON parsing.</span>
+<span class="sh-var">rawBody</span>, <span class="sh-var">err</span> <span class="sh-kw">:=</span> <span class="sh-var">io</span>.<span class="sh-fni">ReadAll</span>(<span class="sh-var">r</span>.<span class="sh-var">Body</span>)
+<span class="sh-kwi">if</span> <span class="sh-var">err</span> <span class="sh-kw">!=</span> <span class="sh-c">nil</span> {
+    <span class="sh-var">http</span>.<span class="sh-fni">Error</span>(<span class="sh-var">w</span>, <span class="sh-p">"</span><span class="sh-str">read body</span><span class="sh-p">"</span>, <span class="sh-var">http</span>.<span class="sh-var">StatusBadRequest</span>)
+    <span class="sh-kwi">return</span>
+}
+<span class="sh-var">err</span> <span class="sh-kw">=</span> <span class="sh-var">verifier</span>.<span class="sh-fni">Verify</span>(<span class="sh-var">rawBody</span>,
+    <span class="sh-var">r</span>.<span class="sh-var">Header</span>.<span class="sh-fni">Get</span>(<span class="sh-var">webhook</span>.<span class="sh-var">SignatureHeader</span>),
+    <span class="sh-var">r</span>.<span class="sh-var">Header</span>.<span class="sh-fni">Get</span>(<span class="sh-var">webhook</span>.<span class="sh-var">TimestampHeader</span>))
+<span class="sh-kwi">if</span> <span class="sh-var">err</span> <span class="sh-kw">!=</span> <span class="sh-c">nil</span> {
+    <span class="sh-var">http</span>.<span class="sh-fni">Error</span>(<span class="sh-var">w</span>, <span class="sh-p">"</span><span class="sh-str">invalid signature</span><span class="sh-p">"</span>, <span class="sh-var">http</span>.<span class="sh-var">StatusUnauthorized</span>)
+    <span class="sh-kwi">return</span>
+}
+
+<span class="sh-cm">// Stable across retries so consumers deduplicate safely.</span>
+<span class="sh-var">jobID</span> <span class="sh-kw">:=</span> <span class="sh-var">r</span>.<span class="sh-var">Header</span>.<span class="sh-fni">Get</span>(<span class="sh-p">"</span><span class="sh-str">X-Dispatch-Job-Id</span><span class="sh-p">"</span>)
+<span class="sh-fni">reserveStock</span>(<span class="sh-var">r</span>.<span class="sh-fni">Context</span>(), <span class="sh-var">jobID</span>, <span class="sh-var">rawBody</span>)
+<span class="sh-var">w</span>.<span class="sh-fni">WriteHeader</span>(<span class="sh-var">http</span>.<span class="sh-var">StatusOK</span>)</code></pre>
+                    <pre id="panel-receive-java" role="tabpanel" aria-labelledby="tab-receive-java" data-lang="java" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1"><code><span class="sh-cm">// Verify the exact received bytes before JSON parsing.</span>
+<span class="sh-kw">var</span> <span class="sh-var">result</span> <span class="sh-kw">=</span> <span class="sh-var">WebhookSignature</span>.<span class="sh-fni">check</span><span class="sh-p">(</span>
+    rawBody,
+    <span class="sh-var">req</span>.<span class="sh-fni">header</span><span class="sh-p">("</span><span class="sh-str">X-FlowCatalyst-Signature</span><span class="sh-p">")</span>,
+    <span class="sh-var">req</span>.<span class="sh-fni">header</span><span class="sh-p">("</span><span class="sh-str">X-FlowCatalyst-Timestamp</span><span class="sh-p">")</span>,
+    signingSecret
+<span class="sh-p">)</span>;
+<span class="sh-kwi">if</span> (result <span class="sh-op">instanceof</span> <span class="sh-var">WebhookSignature</span>.<span class="sh-y">Invalid</span>) {
+    <span class="sh-kwi">return</span> <span class="sh-var">Response</span>.<span class="sh-fni">status</span><span class="sh-p">(</span><span class="sh-num">401</span><span class="sh-p">)</span>;
+}
+
+<span class="sh-cm">// Stable across retries so consumers deduplicate safely.</span>
+<span class="sh-kw">var</span> <span class="sh-var">delivery</span> <span class="sh-kw">=</span> <span class="sh-var">Delivery</span>.<span class="sh-fni">parse</span><span class="sh-p">(</span>rawBody, <span class="sh-var">OrderPlaced</span>.<span class="sh-y">class</span><span class="sh-p">)</span>;
+<span class="sh-fni">reserveStock</span><span class="sh-p">(</span><span class="sh-var">delivery</span><span class="sh-fn">.</span><span class="sh-fni">id</span><span class="sh-p">()</span><span class="sh-fn">, </span><span class="sh-var">delivery</span><span class="sh-fn">.</span><span class="sh-fni">data</span><span class="sh-p">())</span>;
+<span class="sh-kwi">return</span> <span class="sh-var">Response</span>.<span class="sh-fni">ok</span><span class="sh-p">()</span>;</code></pre>
+                    <pre id="panel-receive-rust" role="tabpanel" aria-labelledby="tab-receive-rust" data-lang="rust" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-cm">// Verify the exact received bytes before JSON parsing.</span>
+<span class="sh-kw">let</span> <span class="sh-var">sig</span> <span class="sh-kw">=</span> <span class="sh-var">headers</span><span class="sh-op">.</span><span class="sh-fni">get</span>(<span class="sh-fn">SIGNATURE_HEADER</span>)
+    <span class="sh-op">.</span><span class="sh-fni">and_then</span>(<span class="sh-kw">|</span><span class="sh-var">v</span><span class="sh-kw">|</span> <span class="sh-var">v</span><span class="sh-op">.</span><span class="sh-fni">to_str</span>()<span class="sh-op">.</span><span class="sh-fni">ok</span>());
+<span class="sh-kw">let</span> <span class="sh-var">ts</span> <span class="sh-kw">=</span> <span class="sh-var">headers</span><span class="sh-op">.</span><span class="sh-fni">get</span>(<span class="sh-fn">TIMESTAMP_HEADER</span>)
+    <span class="sh-op">.</span><span class="sh-fni">and_then</span>(<span class="sh-kw">|</span><span class="sh-var">v</span><span class="sh-kw">|</span> <span class="sh-var">v</span><span class="sh-op">.</span><span class="sh-fni">to_str</span>()<span class="sh-op">.</span><span class="sh-fni">ok</span>());
+<span class="sh-var">verifier</span><span class="sh-op">.</span><span class="sh-fni">verify</span>(<span class="sh-op">&amp;</span><span class="sh-var">raw_body</span>, <span class="sh-var">sig</span>, <span class="sh-var">ts</span>)<span class="sh-op">?</span>;
+
+<span class="sh-cm">// Stable across retries so consumers deduplicate safely.</span>
+<span class="sh-kw">let</span> <span class="sh-var">job_id</span> <span class="sh-kw">=</span> <span class="sh-var">headers</span><span class="sh-op">.</span><span class="sh-fni">get</span>(<span class="sh-fn">DISPATCH_JOB_ID_HEADER</span>)
+    <span class="sh-op">.</span><span class="sh-fni">and_then</span>(<span class="sh-kw">|</span><span class="sh-var">v</span><span class="sh-kw">|</span> <span class="sh-var">v</span><span class="sh-op">.</span><span class="sh-fni">to_str</span>()<span class="sh-op">.</span><span class="sh-fni">ok</span>())
+    <span class="sh-op">.</span><span class="sh-fni">unwrap_or_default</span>();
+<span class="sh-kw">let</span> <span class="sh-var">event</span><span class="sh-op">:</span> OrderPlaced <span class="sh-kw">=</span> serde_json<span class="sh-op">::</span><span class="sh-fni">from_slice</span>(<span class="sh-op">&amp;</span><span class="sh-var">raw_body</span>)<span class="sh-op">?</span>;
+<span class="sh-fni">reserve_stock</span>(<span class="sh-var">job_id</span>, <span class="sh-var">event</span>)<span class="sh-op">.</span><span class="sh-kwi">await</span><span class="sh-op">?</span>;
+Ok(StatusCode<span class="sh-op">::</span><span class="sh-fn">OK</span>)</code></pre>
+                    <pre id="panel-receive-ts" role="tabpanel" aria-labelledby="tab-receive-ts" data-lang="ts" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-cm">// Verify the exact received bytes before JSON parsing.</span>
+<span class="sh-fni">verifyDeliverySignature</span>({
   rawBody,
-  signature: req.headers["x-flowcatalyst-signature"],
-  timestamp: req.headers["x-flowcatalyst-timestamp"],
-  secret: process.env.FLOWCATALYST_SIGNING_SECRET!,
+  signature: req<span class="sh-kwi">.</span><span class="sh-t">headers</span>[<span class="sh-p">"</span><span class="sh-str">x-flowcatalyst-signature</span><span class="sh-p">"</span>],
+  timestamp: req<span class="sh-kwi">.</span><span class="sh-t">headers</span>[<span class="sh-p">"</span><span class="sh-str">x-flowcatalyst-timestamp</span><span class="sh-p">"</span>],
+  secret: process<span class="sh-kwi">.</span><span class="sh-y">env</span><span class="sh-kwi">.</span><span class="sh-fn">FLOWCATALYST_SIGNING_SECRET</span><span class="sh-kw">!</span>,
 });
 
-// Stable across retries so consumers deduplicate safely.
-const jobId = req.headers["x-dispatch-job-id"];
-await reserveStock(jobId, JSON.parse(rawBody.toString()));
-reply.code(200).send();</code></pre>
+<span class="sh-cm">// Stable across retries so consumers deduplicate safely.</span>
+<span class="sh-kw">const</span><span class="sh-kwi"> </span><span class="sh-fni">jobId</span><span class="sh-kwi"> </span><span class="sh-kw">=</span><span class="sh-kwi"> </span><span class="sh-i">req</span><span class="sh-kwi">.</span><span class="sh-ti">headers</span>[<span class="sh-p">"</span><span class="sh-str">x-dispatch-job-id</span><span class="sh-p">"</span>];
+<span class="sh-kwi">await</span> <span class="sh-fni">reserveStock</span>(jobId, <span class="sh-fn">JSON</span><span class="sh-kwi">.</span><span class="sh-fni">parse</span>(rawBody<span class="sh-kwi">.</span><span class="sh-fni">toString</span>()));
+reply<span class="sh-kwi">.</span><span class="sh-fni">code</span>(<span class="sh-num">200</span>)<span class="sh-kwi">.</span><span class="sh-fni">send</span>();</code></pre>
+                    <pre id="panel-receive-php" role="tabpanel" aria-labelledby="tab-receive-php" data-lang="php" class="p-5 text-sm fc-code overflow-x-auto leading-relaxed flex-1 hidden"><code><span class="sh-cm">// Verify the exact received bytes before JSON parsing.</span>
+<span class="sh-kwi">try</span> {
+    <span class="sh-ty">WebhookValidator</span><span class="sh-op">::</span><span class="sh-fni">fromConfig</span>()<span class="sh-op">-&gt;</span><span class="sh-fni">validateRequest</span>(<span class="sh-m">$request</span>);
+} <span class="sh-kwi">catch</span> <span class="sh-p">(</span><span class="sh-var">WebhookValidationException</span><span class="sh-p">)</span> {
+    <span class="sh-kwi">return</span> <span class="sh-fni">response</span>()<span class="sh-op">-&gt;</span><span class="sh-fni">json</span>([<span class="sh-p">'</span><span class="sh-str">error</span><span class="sh-p">'</span> <span class="sh-op">=&gt;</span> <span class="sh-p">'</span><span class="sh-str">Invalid signature</span><span class="sh-p">'</span>], <span class="sh-num">401</span>);
+}
+
+<span class="sh-cm">// Stable across retries so consumers deduplicate safely.</span>
+<span class="sh-m">$jobId</span> <span class="sh-kw">=</span> <span class="sh-m">$request</span><span class="sh-op">-&gt;</span><span class="sh-fni">header</span>(<span class="sh-p">'</span><span class="sh-str">X-Dispatch-Job-Id</span><span class="sh-p">'</span>);
+<span class="sh-op">$this-&gt;</span><span class="sh-m">inventory</span><span class="sh-op">-&gt;</span><span class="sh-fni">reserveStock</span>(<span class="sh-m">$jobId</span>, <span class="sh-m">$request</span><span class="sh-op">-&gt;</span><span class="sh-fni">json</span>()<span class="sh-op">-&gt;</span><span class="sh-fni">all</span>());
+<span class="sh-kwi">return</span> <span class="sh-fni">response</span>()<span class="sh-op">-&gt;</span><span class="sh-fni">noContent</span>(<span class="sh-num">200</span>);</code></pre>
                 </div>
             </div>
             <p class="text-center text-sm text-gray-600 mt-6">
-                Same contract in Go, Java, Rust, and PHP (Laravel):
+                Same wire contract across Go, Java, Rust, TypeScript, and PHP (Laravel) &mdash; toggle either panel above, or read
                 <a href="https://docs.flowcatalyst.tech/guides/apps/publish-events/" class="text-primary font-medium hover:underline">publish via the outbox</a>,
                 <a href="https://docs.flowcatalyst.tech/guides/apps/receive-webhooks/" class="text-primary font-medium hover:underline">verify &amp; receive webhooks</a>, and
                 <a href="https://docs.flowcatalyst.tech/concepts/delivery/" class="text-primary font-medium hover:underline">delivery guarantees</a>.
@@ -396,7 +570,7 @@ reply.code(200).send();</code></pre>
                         Sign-In That Already Understands Your Customers
                     </h2>
                     <p class="text-gray-600 mb-5 leading-relaxed">
-                        No claim-sync glue or custom login hooks. FlowCatalyst's OAuth2/OIDC provider natively knows your customers, apps, and roles, so every token arrives ready to authorize requests from the first call.
+                        No claim-sync glue or custom login hooks. FlowCatalyst's OAuth2/OIDC provider natively knows your customers, apps, and roles, so every token arrives ready to authorise requests from the first call.
                     </p>
                     <ul class="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
                         <li class="flex items-start gap-2">
@@ -483,7 +657,7 @@ reply.code(200).send();</code></pre>
             <div class="grid lg:grid-cols-3 gap-6">
                 <!-- ADRs -->
                 <div class="bg-gray-50 p-6 rounded-xl border flex flex-col">
-                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">53 Architecture Decisions</div>
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">52 Architecture Decisions</div>
                     <h3 class="text-lg font-semibold text-gray-900 mb-3">Why It Works So Cleanly</h3>
                     <ul class="space-y-2.5 text-sm text-gray-700 flex-1">
                         <li>
@@ -491,8 +665,8 @@ reply.code(200).send();</code></pre>
                             <span class="text-gray-600"> &mdash; full control over tenant and role claims.</span>
                         </li>
                         <li>
-                            <a href="https://docs.flowcatalyst.tech/decisions/0007-no-foreign-keys/" class="text-primary font-medium hover:underline">0007: Fast transactional tables</a>
-                            <span class="text-gray-600"> &mdash; smooth online migrations without lock contention.</span>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0052-foreign-keys-only-on-master-data/" class="text-primary font-medium hover:underline">0052: Foreign keys on master data only</a>
+                            <span class="text-gray-600"> &mdash; fast transactional tables ready for partitioning and online migrations.</span>
                         </li>
                         <li>
                             <a href="https://docs.flowcatalyst.tech/decisions/0051-sign-the-received-bytes/" class="text-primary font-medium hover:underline">0051: Sign exact received bytes</a>
@@ -503,7 +677,7 @@ reply.code(200).send();</code></pre>
                             <span class="text-gray-600"> &mdash; smooth back-pressure when a consumer slows down.</span>
                         </li>
                     </ul>
-                    <a href="https://docs.flowcatalyst.tech/decisions/" class="mt-5 text-sm text-primary font-medium hover:underline">Browse all 53 decisions &rarr;</a>
+                    <a href="https://docs.flowcatalyst.tech/decisions/" class="mt-5 text-sm text-primary font-medium hover:underline">Browse all 52 decisions &rarr;</a>
                 </div>
 
                 <!-- Operations & Security -->
@@ -581,7 +755,7 @@ reply.code(200).send();</code></pre>
                     </div>
                     <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
                         <a href="https://docs.flowcatalyst.tech/framework/status/" class="text-primary font-medium hover:underline">Status matrix &rarr;</a>
-                        <a href="https://docs.flowcatalyst.tech/sdks/" class="text-primary font-medium hover:underline">Standalone SDKs (Go, Java, TS, PHP, Rust) &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/sdks/" class="text-primary font-medium hover:underline">Standalone SDKs (Go, Java, Rust, TS, PHP, Python) &rarr;</a>
                     </div>
                 </div>
                 <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
@@ -624,14 +798,14 @@ reply.code(200).send();</code></pre>
                         </div>
                         <span class="ml-4 text-gray-400 text-xs font-mono">terminal</span>
                     </div>
-                    <div class="p-5 font-mono text-sm overflow-x-auto space-y-3">
+                    <div class="p-5 font-mono text-sm fc-code overflow-x-auto space-y-3">
                         <div>
-                            <div class="text-gray-400"># macOS / Linux (or PowerShell: irm .../install.ps1 | iex)</div>
-                            <div class="text-green-400 whitespace-nowrap">$ curl -fsSL https://raw.githubusercontent.com/flowcatalyst/flowcatalyst/main/install.sh | sh</div>
+                            <div class="sh-cm"># macOS / Linux (or PowerShell: irm .../install.ps1 | iex)</div>
+                            <div class="whitespace-nowrap"><span class="sh-op">$</span> <span class="sh-fn">curl</span> <span class="sh-var">-fsSL</span> <span class="sh-str">https://raw.githubusercontent.com/flowcatalyst/flowcatalyst/main/install.sh</span> <span class="sh-op">|</span> <span class="sh-fn">sh</span></div>
                         </div>
                         <div>
-                            <div class="text-gray-400"># Start API, OIDC, console, router, scheduler, push, MCP &amp; embedded Postgres on :8080</div>
-                            <div class="text-green-400">$ fcdev</div>
+                            <div class="sh-cm"># Start API, OIDC, console, router, functions, ingestor, push &amp; Postgres on :8080</div>
+                            <div><span class="sh-op">$</span> <span class="sh-fn">fcdev</span></div>
                         </div>
                     </div>
                 </div>
@@ -681,9 +855,9 @@ reply.code(200).send();</code></pre>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-white p-6 rounded-xl border">
-                    <h3 class="text-base font-semibold text-gray-900 mb-2">Maintainer &amp; License</h3>
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Maintainer &amp; Licence</h3>
                     <p class="text-sm text-gray-600">
-                        Created and maintained by <strong>Andrew Graaff (Belac)</strong>. Open source under the <strong>Apache 2.0</strong> license &mdash; self-host, fork, or inspect without vendor lock-in.
+                        Created and maintained by <strong>Andrew Graaff (Belac)</strong>. Open source under the <strong>Apache 2.0</strong> licence &mdash; self-host, fork, or inspect without vendor lock-in.
                     </p>
                 </div>
                 <div class="bg-white p-6 rounded-xl border">
@@ -715,14 +889,14 @@ reply.code(200).send();</code></pre>
                 <div class="md:col-span-2">
                     <img src="logopack/logo-horizontal-transparent-bw.png" alt="FlowCatalyst" class="h-8 mb-3 filter brightness-0 invert">
                     <p class="text-gray-300 max-w-md">
-                        Open-source, self-hosted platform foundation for multi-tenant, event-driven business applications. Apache 2.0. Maintained by Andrew Graaff (Belac).
+                        Open-source, self-hosted platform foundation for multi-tenant, event-driven business services. Apache 2.0. Maintained by Andrew Graaff (Belac).
                     </p>
                 </div>
                 <div>
                     <h4 class="font-semibold mb-3 text-white">Documentation</h4>
                     <ul class="space-y-1.5 text-gray-300">
                         <li><a href="https://docs.flowcatalyst.tech/" class="hover:text-white transition-colors">Docs Home</a></li>
-                        <li><a href="https://docs.flowcatalyst.tech/decisions/" class="hover:text-white transition-colors">Architecture Decisions (53)</a></li>
+                        <li><a href="https://docs.flowcatalyst.tech/decisions/" class="hover:text-white transition-colors">Architecture Decisions (52)</a></li>
                         <li><a href="https://docs.flowcatalyst.tech/operations/" class="hover:text-white transition-colors">Operations &amp; Runbooks</a></li>
                         <li><a href="https://docs.flowcatalyst.tech/platform/security/" class="hover:text-white transition-colors">Security Model</a></li>
                         <li><a href="https://docs.flowcatalyst.tech/overview/maturity/" class="hover:text-white transition-colors">Status &amp; Maturity</a></li>
@@ -772,6 +946,37 @@ reply.code(200).send();</code></pre>
             });
             apply(root.dataset.themeChoice || 'auto');
         })();
+
+        // Language switcher tabs on code example cards
+        document.querySelectorAll('[data-code-card]').forEach(function (card) {
+            var tabs = Array.prototype.slice.call(card.querySelectorAll('[role="tab"]'));
+            var panels = card.querySelectorAll('[role="tabpanel"]');
+            function selectLang(lang) {
+                tabs.forEach(function (tab) {
+                    var active = tab.dataset.lang === lang;
+                    tab.setAttribute('aria-selected', String(active));
+                    tab.tabIndex = active ? 0 : -1;
+                });
+                panels.forEach(function (panel) {
+                    panel.classList.toggle('hidden', panel.dataset.lang !== lang);
+                });
+            }
+            tabs.forEach(function (tab, idx) {
+                tab.addEventListener('click', function () {
+                    selectLang(tab.dataset.lang);
+                });
+                tab.addEventListener('keydown', function (e) {
+                    var next = null;
+                    if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+                    else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+                    if (next !== null) {
+                        e.preventDefault();
+                        tabs[next].focus();
+                        selectLang(tabs[next].dataset.lang);
+                    }
+                });
+            });
+        });
 
         document.getElementById('mobile-menu-btn').addEventListener('click', function() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
