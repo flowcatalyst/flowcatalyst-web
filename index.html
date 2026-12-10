@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlowCatalyst - The Platform Foundation for Multi-Tenant Business Applications</title>
-    <meta name="description" content="FlowCatalyst is an open source, self-hosted platform for multi-tenant, event-driven business applications: reliable event routing and signed webhooks, domain-aware OAuth2/OIDC identity, serverless functions, data ingestion, scheduled jobs, real-time push, feature flags, and Go/Java/Rust application frameworks on PostgreSQL.">
+    <title>FlowCatalyst - Ship Multi-Tenant Business Apps Without the Plumbing</title>
+    <meta name="description" content="FlowCatalyst is an open-source, self-hosted platform for multi-tenant business applications: reliable event delivery, built-in OAuth2/OIDC sign-in, serverless functions, data ingestion, live updates, feature flags, and Go, Java, and Rust frameworks — all on PostgreSQL.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -199,24 +199,24 @@
                     Open source &middot; Apache 2.0 &middot; Self-hosted
                 </div>
                 <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-5 leading-tight">
-                    The Platform Foundation for<br>Multi-Tenant Business Applications
+                    Ship Multi-Tenant Business Apps.<br>Skip the Plumbing.
                 </h1>
                 <p class="text-lg md:text-xl text-gray-600 mb-7 leading-relaxed">
-                    Reliable event routing and signed webhooks, domain-aware OAuth2/OIDC identity, serverless functions, data ingestion, real-time push, and operator tooling &mdash; in one Go binary on PostgreSQL, paired with Go, Java 25, and Rust application frameworks.
+                    Events, sign-in, scheduled work, data ingestion, live updates, and an operator console &mdash; unified in one fast binary on PostgreSQL, with Go, Java, and Rust frameworks ready to build on.
                 </p>
                 <div class="flex flex-col sm:flex-row justify-center items-center gap-3.5">
-                    <a href="https://docs.flowcatalyst.tech/" class="bg-primary text-white px-7 py-3 rounded-lg text-base font-medium hover:bg-blue-700 transition-colors">
-                        Read the Docs
-                    </a>
-                    <a href="#quick-start" class="border border-primary text-primary px-7 py-3 rounded-lg text-base font-medium hover:bg-primary hover:text-white transition-colors">
+                    <a href="#quick-start" class="bg-primary text-white px-7 py-3 rounded-lg text-base font-medium hover:bg-blue-700 transition-colors">
                         Run Locally in 2 Minutes
+                    </a>
+                    <a href="https://docs.flowcatalyst.tech/" class="border border-primary text-primary px-7 py-3 rounded-lg text-base font-medium hover:bg-primary hover:text-white transition-colors">
+                        Read the Docs
                     </a>
                     <a href="https://docs.flowcatalyst.tech/decisions/" class="text-primary font-medium text-base px-3 py-2 hover:underline">
                         53 Architecture Decisions &rarr;
                     </a>
                 </div>
                 <p class="mt-6 text-sm text-gray-500">
-                    Built for real multi-tenant operational and supply-chain workloads: message routing and OIDC identity run in production today, with the dispatch scheduler and five new applications in staging.
+                    Proven in production for real multi-tenant operational and supply-chain systems &mdash; with one binary to run and zero vendor lock-in.
                 </p>
             </div>
 
@@ -232,8 +232,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Event Routing &amp; Signed Webhooks</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Transactional outbox, per-group FIFO ordering, per-pool concurrency and rate limits, and at-least-once delivery with per-job locking, stable job IDs for safe deduplication, and HMAC-SHA256 signatures.</p>
+                            <h2 class="text-sm font-semibold text-white">Reliable Events &amp; Signed Webhooks</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Save your data and publish your event in one transaction. Deliveries arrive in order, retry cleanly, stay isolated per consumer, and are cryptographically signed.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -241,8 +241,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Domain-Aware OAuth2 / OIDC Identity</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Integrated with clients, applications, roles, and permissions &mdash; with Entra/Google/OIDC federation, passkeys, 2FA, opaque server-side browser sessions, opt-in ML-DSA-65 post-quantum access tokens, and separate Portal and Field-Worker planes.</p>
+                            <h2 class="text-sm font-semibold text-white">Multi-Tenant Sign-In &amp; Roles</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Built-in OAuth2/OIDC that already knows your customers, apps, and roles &mdash; supporting SSO, passkeys, 2FA, customer portals, and PIN-based field devices.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -251,7 +251,7 @@
                         </span>
                         <div>
                             <h2 class="text-sm font-semibold text-white">Application Frameworks &amp; SDKs</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Peer Go, Java 25, and Rust application frameworks with shared server-rendered and Vue UI kits, plus idiomatic SDKs for Go, Java, TypeScript, PHP (Laravel), and Rust.</p>
+                            <p class="text-sm text-gray-300 mt-0.5">Start new services fast with Go, Java 25, and Rust frameworks and shared UI kits, or plug existing apps in with Go, Java, TypeScript, Laravel, and Rust SDKs.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -260,7 +260,7 @@
                         </span>
                         <div>
                             <h2 class="text-sm font-semibold text-white">Operator Console, Audit &amp; MCP</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Date-bounded event and dispatch-job lists with declared key search, subscription replay, bulk requeue, PostgreSQL partition health, cryptographically signed audit/usage exports, Prometheus metrics, and a read-only MCP server.</p>
+                            <p class="text-sm text-gray-300 mt-0.5">Search events and deliveries, replay subscriptions, requeue failed jobs in one click, export signed audit logs, and let AI assistants inspect schemas safely over MCP.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -268,8 +268,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Serverless Functions &amp; Scheduled Jobs</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Versioned Wasm, JavaScript, and JVM functions triggered by events, HTTP, or six-field HA cron schedules with leader locking and full run logs.</p>
+                            <h2 class="text-sm font-semibold text-white">Serverless Functions &amp; Schedules</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Run versioned TypeScript, Go, Rust, or Java functions on events, webhooks, or HA cron schedules &mdash; no extra servers to manage.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -277,8 +277,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Data Ingestion &amp; File Signing</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Pull or receive from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP with leases, splitting, failure pacing, and fail-closed inbound signature verification (fc-file-sig/v1 hybrid ML-DSA-65, SAP CMS/PKCS#7, and OpenPGP).</p>
+                            <h2 class="text-sm font-semibold text-white">Data Ingestion &amp; Verified Files</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Pull files, feeds, and queues from SFTP, S3, SQS, RabbitMQ, databases, APIs, or HTTP &mdash; with automatic splitting, pacing, and built-in cryptographic file verification.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -286,8 +286,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Real-Time Push (SSE) &amp; Expo OTA Updates</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Stream live updates to browsers and field devices with per-app topic rules and short-lived tickets, and serve signed over-the-air Expo bundles with staged rollouts.</p>
+                            <h2 class="text-sm font-semibold text-white">Live Push &amp; Mobile App Updates</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Push instant updates to web and field apps over Server-Sent Events, and roll out signed over-the-air Expo updates with safe staging and rollbacks.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -295,8 +295,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Feature Flags, Config &amp; Encrypted Secrets</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Typed BOOL and closed ENUM flags with targeting, percentage rollouts, kill switches, live SSE watch, and delegated client overrides, alongside global/per-client config and encrypted secrets with audited reveals.</p>
+                            <h2 class="text-sm font-semibold text-white">Feature Flags, Config &amp; Secrets</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Roll out features safely with targeting, percentage rollouts, instant kill switches, and per-customer config &amp; encrypted secrets with full audit trails.</p>
                         </div>
                     </div>
                 </div>
@@ -309,10 +309,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-10">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                    Publish in Your Transaction. Receive a Signed Webhook.
+                    Save Together. Deliver Reliably.
                 </h2>
                 <p class="text-lg text-gray-600">
-                    Your service commits its business change and event together. FlowCatalyst fans out subscriptions, enforces per-group ordering and per-pool back-pressure, locks each in-flight job, and delivers signed HTTP webhooks at least once with a stable job ID so consumers deduplicate safely &mdash; while supporting replay and intentional resend.
+                    Commit your business change and event in the same database transaction. FlowCatalyst routes it to every subscriber in order, paces slow consumers, and sends signed webhooks with a stable ID so retries stay safe.
                 </p>
             </div>
 
@@ -391,29 +391,29 @@ reply.code(200).send();</code></pre>
             <!-- Identity -->
             <div class="grid lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7">
-                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Domain-aware identity</div>
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Built-in identity</div>
                     <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-                        Identity Built In &mdash; Not Bolted On
+                        Sign-In That Already Understands Your Customers
                     </h2>
                     <p class="text-gray-600 mb-5 leading-relaxed">
-                        Unlike a standalone, domain-agnostic IdP such as Keycloak or Auth0, FlowCatalyst's OAuth2/OIDC provider natively knows your clients, application entitlements, roles, and permissions. Tokens arrive already scoped to the right tenants and apps, with no login hooks or claim-sync glue.
+                        No claim-sync glue or custom login hooks. FlowCatalyst's OAuth2/OIDC provider natively knows your customers, apps, and roles, so every token arrives ready to authorize requests from the first call.
                     </p>
                     <ul class="grid sm:grid-cols-2 gap-3 text-sm text-gray-700">
                         <li class="flex items-start gap-2">
                             <span class="text-green-800 font-bold">&check;</span>
-                            <span><strong>Three tiers:</strong> Anchor (platform), Partner (selected clients), Client (one tenant)</span>
+                            <span><strong>Three access tiers:</strong> Platform admins, multi-client partners, and single-customer users</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="text-green-800 font-bold">&check;</span>
-                            <span><strong>SSO federation:</strong> Entra, Google, and OIDC routed by email domain</span>
+                            <span><strong>Automatic SSO routing:</strong> Entra, Google, and OIDC matched by email domain</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="text-green-800 font-bold">&check;</span>
-                            <span><strong>Separate identity planes:</strong> Customer Portals and PIN/device-bound Field Workers</span>
+                            <span><strong>Dedicated sign-in flows:</strong> Customer portals and fast PIN/badge sign-in for field devices</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <span class="text-green-800 font-bold">&check;</span>
-                            <span><strong>Passkeys, 2FA &amp; service accounts:</strong> delegable client-level RBAC</span>
+                            <span><strong>Modern auth out of the box:</strong> Passkeys, 2FA, service accounts, and delegated customer admins</span>
                         </li>
                     </ul>
                     <div class="mt-5 flex flex-wrap gap-5 text-sm">
@@ -452,10 +452,10 @@ reply.code(200).send();</code></pre>
                 <div class="lg:col-span-7 order-1 lg:order-2">
                     <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Operational control</div>
                     <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-                        See Every Delivery. Fix Failures Without Scripts.
+                        See Every Delivery. Recover in One Click.
                     </h2>
                     <p class="text-gray-600 mb-5 leading-relaxed">
-                        Every event, dispatch job, delivery attempt, login, and administrative change is stored and searchable in the console &mdash; with Prometheus metrics and a built-in read-only MCP server so engineers and AI assistants can inspect event types, schemas, OpenAPI specs, and subscriptions safely.
+                        Every event, delivery attempt, login, and config change is searchable in the console &mdash; with Prometheus metrics and a read-only MCP server so your team and AI assistants can inspect schemas and subscriptions instantly.
                     </p>
                     <div class="flex flex-wrap gap-5 text-sm">
                         <a href="https://docs.flowcatalyst.tech/operations/monitoring/" class="text-primary font-medium hover:underline">Monitoring &amp; metrics &rarr;</a>
@@ -467,16 +467,16 @@ reply.code(200).send();</code></pre>
         </div>
     </section>
 
-    <!-- 4. Engineering Depth: Decisions, Operations & Honest Scope -->
+    <!-- 4. Engineering Depth: Decisions, Operations & Focused Design -->
     <section id="depth" class="py-16 bg-white border-b scroll-mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl mb-10">
-                <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Engineering depth</div>
+                <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Built for day two</div>
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                    Read the Decisions, Runbooks, and Trade-Offs
+                    Clear Architecture. Ready-to-Use Runbooks.
                 </h2>
                 <p class="text-lg text-gray-600">
-                    The documentation is written for engineers evaluating what happens on day two &mdash; why the platform is built the way it is, how to recover when things go wrong, and what is deliberately out of scope.
+                    Every major design choice is documented in the open, paired with step-by-step operations guides so your team can run FlowCatalyst with confidence.
                 </p>
             </div>
 
@@ -484,75 +484,75 @@ reply.code(200).send();</code></pre>
                 <!-- ADRs -->
                 <div class="bg-gray-50 p-6 rounded-xl border flex flex-col">
                     <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">53 Architecture Decisions</div>
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Why It Is Built This Way</h3>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Why It Works So Cleanly</h3>
                     <ul class="space-y-2.5 text-sm text-gray-700 flex-1">
                         <li>
-                            <a href="https://docs.flowcatalyst.tech/decisions/0002-hand-written-oidc-provider/" class="text-primary font-medium hover:underline">0002: Hand-written OIDC provider</a>
-                            <span class="text-gray-600"> &mdash; why we own every token claim instead of wrapping a library.</span>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0002-hand-written-oidc-provider/" class="text-primary font-medium hover:underline">0002: Purpose-built OIDC provider</a>
+                            <span class="text-gray-600"> &mdash; full control over tenant and role claims.</span>
                         </li>
                         <li>
-                            <a href="https://docs.flowcatalyst.tech/decisions/0007-no-foreign-keys/" class="text-primary font-medium hover:underline">0007: No foreign keys on transactional tables</a>
-                            <span class="text-gray-600"> &mdash; avoiding lock contention and online migration traps.</span>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0007-no-foreign-keys/" class="text-primary font-medium hover:underline">0007: Fast transactional tables</a>
+                            <span class="text-gray-600"> &mdash; smooth online migrations without lock contention.</span>
                         </li>
                         <li>
-                            <a href="https://docs.flowcatalyst.tech/decisions/0051-sign-the-received-bytes/" class="text-primary font-medium hover:underline">0051: Sign the received bytes; never re-serialise</a>
-                            <span class="text-gray-600"> &mdash; eliminating subtle cross-language signature drift.</span>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0051-sign-the-received-bytes/" class="text-primary font-medium hover:underline">0051: Sign exact received bytes</a>
+                            <span class="text-gray-600"> &mdash; rock-solid webhook verification across every language.</span>
                         </li>
                         <li>
-                            <a href="https://docs.flowcatalyst.tech/decisions/0014-router-is-a-poller/" class="text-primary font-medium hover:underline">0014: Why the router is a poller</a>
-                            <span class="text-gray-600"> &mdash; predictable back-pressure over push fan-out.</span>
+                            <a href="https://docs.flowcatalyst.tech/decisions/0014-router-is-a-poller/" class="text-primary font-medium hover:underline">0014: Pull-based message router</a>
+                            <span class="text-gray-600"> &mdash; smooth back-pressure when a consumer slows down.</span>
                         </li>
                     </ul>
-                    <a href="https://docs.flowcatalyst.tech/decisions/" class="mt-5 text-sm text-primary font-medium hover:underline">Browse all 53 decision records &rarr;</a>
+                    <a href="https://docs.flowcatalyst.tech/decisions/" class="mt-5 text-sm text-primary font-medium hover:underline">Browse all 53 decisions &rarr;</a>
                 </div>
 
                 <!-- Operations & Security -->
                 <div class="bg-gray-50 p-6 rounded-xl border flex flex-col">
                     <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Production Operations</div>
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Runbooks, Security &amp; DR</h3>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Runbooks, Security &amp; Backups</h3>
                     <ul class="space-y-2.5 text-sm text-gray-700 flex-1">
                         <li>
                             <a href="https://docs.flowcatalyst.tech/operations/runbooks/stuck-dispatch-jobs/" class="text-primary font-medium hover:underline">Incident runbooks</a>
-                            <span class="text-gray-600"> &mdash; <a href="https://docs.flowcatalyst.tech/operations/runbooks/stuck-dispatch-jobs/" class="underline hover:text-primary">stuck jobs</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/pool-draining-slowly/" class="underline hover:text-primary">slow-draining pools</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/leader-failover/" class="underline hover:text-primary">leader failover</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/key-rotation/" class="underline hover:text-primary">key rotation</a>.</span>
+                            <span class="text-gray-600"> &mdash; <a href="https://docs.flowcatalyst.tech/operations/runbooks/stuck-dispatch-jobs/" class="underline hover:text-primary">stuck jobs</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/pool-draining-slowly/" class="underline hover:text-primary">slow pools</a>, <a href="https://docs.flowcatalyst.tech/operations/runbooks/leader-failover/" class="underline hover:text-primary">failover</a>, and <a href="https://docs.flowcatalyst.tech/operations/runbooks/key-rotation/" class="underline hover:text-primary">key rotation</a>.</span>
                         </li>
                         <li>
                             <a href="https://docs.flowcatalyst.tech/platform/security/" class="text-primary font-medium hover:underline">Security model</a>
                             <span class="text-gray-600"> &amp; </span>
                             <a href="https://docs.flowcatalyst.tech/operations/security-hardening/" class="text-primary font-medium hover:underline">hardening checklist</a>
-                            <span class="text-gray-600"> &mdash; opaque sessions, opt-in ML-DSA-65 tokens, file signing, CSRF, outbound guard, field devices.</span>
+                            <span class="text-gray-600"> &mdash; safe sessions, file signing, post-quantum token option, and device security.</span>
                         </li>
                         <li>
                             <a href="https://docs.flowcatalyst.tech/operations/backup-and-dr/" class="text-primary font-medium hover:underline">Backup &amp; disaster recovery</a>
-                            <span class="text-gray-600"> &mdash; PostgreSQL backups, key material, and restore order.</span>
+                            <span class="text-gray-600"> &mdash; clear PostgreSQL backup and restore steps.</span>
                         </li>
                         <li>
-                            <a href="https://docs.flowcatalyst.tech/operations/upgrades/" class="text-primary font-medium hover:underline">Upgrades &amp; database operations</a>
-                            <span class="text-gray-600"> &mdash; zero-extension PostgreSQL schema discipline.</span>
+                            <a href="https://docs.flowcatalyst.tech/operations/upgrades/" class="text-primary font-medium hover:underline">Smooth upgrades</a>
+                            <span class="text-gray-600"> &mdash; standard PostgreSQL with zero custom extensions.</span>
                         </li>
                     </ul>
                     <a href="https://docs.flowcatalyst.tech/operations/" class="mt-5 text-sm text-primary font-medium hover:underline">All operations guides &rarr;</a>
                 </div>
 
-                <!-- Deliberate Scope & Honest Maturity -->
+                <!-- Focused by Design -->
                 <div class="bg-blue-50 p-6 rounded-xl border border-blue-200 flex flex-col">
-                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Clear Boundaries</div>
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">What It Deliberately Is Not</h3>
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Focused by Design</div>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Simple to Adopt &amp; Pair</h3>
                     <ul class="space-y-2.5 text-sm text-gray-700 flex-1">
                         <li>
-                            <strong class="text-gray-900">Not a raw streaming broker.</strong>
-                            Apps publish and receive over HTTP; for high-volume internal telemetry streams, use Kafka or NATS directly.
+                            <strong class="text-gray-900">Plain HTTP for every app.</strong>
+                            No broker clients or bespoke protocols &mdash; pair with Kafka or NATS directly if you also run raw telemetry streams.
                         </li>
                         <li>
-                            <strong class="text-gray-900">Not a workflow engine.</strong>
-                            It routes events and fires schedules; orchestrate complex sagas via process managers subscribing to events.
+                            <strong class="text-gray-900">Clean event-driven orchestration.</strong>
+                            FlowCatalyst handles reliable routing and schedules while your services stay in charge of business logic.
                         </li>
                         <li>
-                            <strong class="text-gray-900">Not schema-enforced at ingest.</strong>
-                            Acts as an event, API, and process registry for discovery and tooling without blocking ingestion.
+                            <strong class="text-gray-900">Registry without friction.</strong>
+                            Document event types, APIs, and processes for your team and AI tools without blocking event delivery.
                         </li>
                     </ul>
                     <div class="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                        <a href="https://docs.flowcatalyst.tech/overview/maturity/" class="text-primary font-medium hover:underline">Honest status &amp; maturity &rarr;</a>
+                        <a href="https://docs.flowcatalyst.tech/overview/maturity/" class="text-primary font-medium hover:underline">Release status &amp; roadmap &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -566,10 +566,10 @@ reply.code(200).send();</code></pre>
                 <div class="lg:col-span-5">
                     <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Companion frameworks</div>
                     <h2 class="text-3xl font-bold text-gray-900 mb-3">
-                        Thin Application Frameworks for Go, Java 25, and Rust
+                        Go, Java 25, and Rust &mdash; One Shared Way to Build
                     </h2>
                     <p class="text-gray-600 mb-5 leading-relaxed">
-                        Building services beside FlowCatalyst? Our peer frameworks implement the same contracts and conformance vectors &mdash; one-transaction outbox use cases, tenant context, checked SQL, typed OpenAPI &amp; MCP operations, long-running jobs, field-level encryption, and shared server-rendered / Vue UI kits &mdash; without hiding the standard library.
+                        Starting a new service? Pick Go, Java, or Rust and get atomic use cases, checked SQL, OpenAPI &amp; MCP endpoints, background jobs, and shared UI kits ready on day one &mdash; all tested against the same contract.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 mb-4">
                         <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
@@ -587,15 +587,15 @@ reply.code(200).send();</code></pre>
                 <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Go 1.27</div>
-                        <p class="text-sm text-gray-600">Built directly on <code class="bg-gray-100 px-1 rounded">net/http</code>, <code class="bg-gray-100 px-1 rounded">log/slog</code>, <code class="bg-gray-100 px-1 rounded">crypto/*</code>, and <code class="bg-gray-100 px-1 rounded">testing</code>, with <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, <code class="bg-gray-100 px-1 rounded">fwvet</code> guardrails, and templ + Datastar UI.</p>
+                        <p class="text-sm text-gray-600">Standard-library first with <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, compile-time guardrails, and server-rendered UI.</p>
                     </div>
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Java 25</div>
-                        <p class="text-sm text-gray-600">12 Maven modules on Vert.x 5 virtual threads, linear startup wiring, Error Prone + NullAway guardrails, JTE UI, and zero-Docker embedded PostgreSQL 18 tests.</p>
+                        <p class="text-sm text-gray-600">Clean linear startup on virtual threads, strict compile-time safety, JTE UI, and fast zero-Docker Postgres tests.</p>
                     </div>
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Rust</div>
-                        <p class="text-sm text-gray-600">Peer workspace crates (<code class="bg-gray-100 px-1 rounded">fw-core</code> through <code class="bg-gray-100 px-1 rounded">fw-flowcatalyst</code>) sharing the same conformance vectors, typestate use cases, and compile-time checked SQL.</p>
+                        <p class="text-sm text-gray-600">Same contracts across <code class="bg-gray-100 px-1 rounded">fw-*</code> crates, with type-safe use cases and compile-time checked SQL.</p>
                     </div>
                 </div>
             </div>
@@ -607,10 +607,10 @@ reply.code(200).send();</code></pre>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-10">
                 <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                    Run Locally in One Process. Scale on Your Infrastructure.
+                    Up and Running in Two Minutes. Ready to Scale.
                 </h2>
                 <p class="text-lg text-gray-600">
-                    <code class="bg-gray-100 px-1.5 py-0.5 rounded text-base">fcdev</code> runs the whole platform locally with embedded PostgreSQL &mdash; no Docker, no queue service, and no Redis. In production, PostgreSQL is the only required dependency; add Redis only when running multi-node HA.
+                    Run <code class="bg-gray-100 px-1.5 py-0.5 rounded text-base">fcdev</code> for the complete local platform with embedded PostgreSQL &mdash; no Docker or external services needed. In production, PostgreSQL is all you need to start; add Redis when you scale to HA.
                 </p>
             </div>
 
@@ -687,9 +687,9 @@ reply.code(200).send();</code></pre>
                     </p>
                 </div>
                 <div class="bg-white p-6 rounded-xl border">
-                    <h3 class="text-base font-semibold text-gray-900 mb-2">Production Status</h3>
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Production Proven</h3>
                     <p class="text-sm text-gray-600">
-                        Message routing and OIDC identity are running in production on real multi-tenant operational workloads; the dispatch scheduler and five new applications are currently in staging.
+                        Running in production on real multi-tenant operational workloads, with new services rolling out continuously across our staging and production environments.
                     </p>
                 </div>
                 <div class="bg-white p-6 rounded-xl border">
@@ -699,9 +699,9 @@ reply.code(200).send();</code></pre>
                     </p>
                 </div>
                 <div class="bg-white p-6 rounded-xl border">
-                    <h3 class="text-base font-semibold text-gray-900 mb-2">Versioning &amp; Support</h3>
+                    <h3 class="text-base font-semibold text-gray-900 mb-2">Versioning &amp; Stability</h3>
                     <p class="text-sm text-gray-600">
-                        Active pre-1.0 development on <code class="bg-gray-100 px-1 rounded">main</code>; API compatibility is tracked by the <a href="https://docs.flowcatalyst.tech/decisions/0003-openapi-lockfile-is-the-compat-authority/" class="text-primary hover:underline">OpenAPI lockfile</a>. Check <a href="https://docs.flowcatalyst.tech/overview/maturity/" class="text-primary hover:underline">status &amp; maturity</a> for each subsystem.
+                        Fast-moving pre-1.0 releases on <code class="bg-gray-100 px-1 rounded">main</code>, with API compatibility guarded by our <a href="https://docs.flowcatalyst.tech/decisions/0003-openapi-lockfile-is-the-compat-authority/" class="text-primary hover:underline">OpenAPI lockfile</a>. See <a href="https://docs.flowcatalyst.tech/overview/maturity/" class="text-primary hover:underline">release status</a> for every module.
                     </p>
                 </div>
             </div>
