@@ -293,8 +293,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Application Frameworks &amp; Durable Workflows</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Start new services fast with Go, Java 25, and Rust frameworks, explicit state-machine durable workflows, and shared UI kits &mdash; or plug existing services in with Go, Java, Rust, TypeScript, Laravel, and Python SDKs.</p>
+                            <h2 class="text-sm font-semibold text-white">Application Frameworks, Durable Workflows &amp; Process Managers</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Start new services fast with Go, Java 25, and Rust frameworks, explicit state-machine durable workflows, event-driven Process Managers with per-client Scenario overrides, and shared UI kits &mdash; or plug existing services in with Go, Java, Rust, TypeScript, Laravel, and Python SDKs.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -754,6 +754,9 @@ reply<span class="sh-kwi">.</span><span class="sh-fni">code</span>(<span class="
                         <a href="https://docs.flowcatalyst.tech/framework/core/workflows/" class="border border-primary text-primary px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors">
                             Durable Workflows
                         </a>
+                        <a href="https://docs.flowcatalyst.tech/framework/core/process-managers/" class="border border-primary text-primary px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors">
+                            Process Managers
+                        </a>
                         <a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="border border-gray-300 text-gray-700 px-5 py-2.5 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors">
                             UI Kit Gallery
                         </a>
@@ -766,15 +769,15 @@ reply<span class="sh-kwi">.</span><span class="sh-fni">code</span>(<span class="
                 <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Go 1.27</div>
-                        <p class="text-sm text-gray-600">Standard-library first with <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, durable workflows, compile-time guardrails, and server-rendered UI.</p>
+                        <p class="text-sm text-gray-600">Standard-library first with <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, durable workflows, event-driven Process Managers, compile-time guardrails, and server-rendered UI.</p>
                     </div>
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Java 25</div>
-                        <p class="text-sm text-gray-600">Clean linear startup on virtual threads, durable workflows for services and JVM Functions, strict compile-time safety, and zero-Docker Postgres tests.</p>
+                        <p class="text-sm text-gray-600">Clean linear startup on virtual threads, durable workflows and Process Managers for services and JVM Functions, strict compile-time safety, and zero-Docker Postgres tests.</p>
                     </div>
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Rust</div>
-                        <p class="text-sm text-gray-600">Same contracts across <code class="bg-gray-100 px-1 rounded">fw-*</code> crates, with type-safe use cases, durable workflows, and compile-time checked SQL.</p>
+                        <p class="text-sm text-gray-600">Same contracts across <code class="bg-gray-100 px-1 rounded">fw-*</code> crates, with type-safe use cases, durable workflows, Process Managers, and compile-time checked SQL.</p>
                     </div>
                 </div>
             </div>
@@ -803,14 +806,46 @@ reply<span class="sh-kwi">.</span><span class="sh-fni">code</span>(<span class="
                             <span><strong>Services &amp; JVM Functions:</strong> runs identically across Go, Java 25 (services and standalone JVM Functions), and Rust.</span>
                         </li>
                     </ul>
-                    <a href="https://docs.flowcatalyst.tech/framework/core/workflows/" class="text-sm text-primary font-medium hover:underline">
-                        Read the durable workflows guide &amp; examples &rarr;
-                    </a>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="https://docs.flowcatalyst.tech/framework/core/workflows/" class="text-sm text-primary font-medium hover:underline">
+                            Read the durable workflows guide &rarr;
+                        </a>
+                        <a href="https://docs.flowcatalyst.tech/framework/core/process-managers/" class="text-sm text-primary font-medium hover:underline">
+                            Explore Process Managers &amp; Scenarios &rarr;
+                        </a>
+                    </div>
                 </div>
                 <div class="lg:col-span-7">
                     <figure class="bg-white p-2 rounded-xl border shadow-sm">
                         <img src="workflows-ui.png" alt="FlowCatalyst Admin Workflows Inspector with live-highlighted Mermaid stateDiagram-v2, active waits, transition history, audited actions, and live SSE business milestone stepper" class="w-full h-auto rounded-lg" loading="lazy">
                     </figure>
+                </div>
+            </div>
+
+            <!-- Process Managers & Scenarios Callout -->
+            <div class="mt-10 pt-8 border-t grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Process Managers &middot; Scenarios &amp; per-client overrides</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">
+                        Coordinate Events Across Systems &mdash; Customisable Per Customer
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Listen to events from one application or many, resolve live instances by dynamic multi-key correlation, handle out-of-order arrivals and join barriers, and emit atomic <code class="bg-gray-100 px-1 rounded">DispatchJob</code> commands &mdash; using Declarative rules, stateless Java 25 JVM Functions, or Go/Java/Rust services.
+                    </p>
+                </div>
+                <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border">
+                        <div class="text-sm font-semibold text-gray-900 mb-1">Scenarios &amp; Safe Draining</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">Applications declare named Scenarios with default flows; customers select shared variants or custom <code class="bg-gray-100 px-1 rounded">CLIENT_SCOPED</code> JVM Functions while in-flight runs drain safely.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border">
+                        <div class="text-sm font-semibold text-gray-900 mb-1">Dynamic Correlation &amp; Barriers</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">Bind new IDs mid-flight (<code class="bg-gray-100 px-1 rounded">order_id</code> &rarr; <code class="bg-gray-100 px-1 rounded">shipment_ref</code>), defer out-of-order events natively, deduplicate deliveries, and join parallel branches.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border">
+                        <div class="text-sm font-semibold text-gray-900 mb-1">Live Mermaid &amp; Lineage</div>
+                        <p class="text-xs text-gray-600 leading-relaxed">Every Process Manager generates a deterministic Mermaid diagram and surfaces live Runs linked directly to Platform Events and Dispatch Jobs.</p>
+                    </div>
                 </div>
             </div>
         </div>
