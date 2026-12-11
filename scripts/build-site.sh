@@ -34,7 +34,7 @@ grep -q "$docs_host" index.html || fail "index.html does not link to $docs_host"
 
 rm -rf "$out"
 mkdir -p "$out"
-cp index.html 404.html CNAME "$out/"
+cp index.html 404.html CNAME workflows-ui.png "$out/"
 cp -R logopack "$out/logopack"
 # The site is plain files: tell GitHub Pages not to run Jekyll over it.
 : > "$out/.nojekyll"

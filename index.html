@@ -293,8 +293,8 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
                         </span>
                         <div>
-                            <h2 class="text-sm font-semibold text-white">Application Frameworks &amp; SDKs</h2>
-                            <p class="text-sm text-gray-300 mt-0.5">Start new services fast with Go, Java 25, and Rust frameworks and shared UI kits, or plug existing services in with Go, Java, Rust, TypeScript, Laravel, and Python SDKs.</p>
+                            <h2 class="text-sm font-semibold text-white">Application Frameworks &amp; Durable Workflows</h2>
+                            <p class="text-sm text-gray-300 mt-0.5">Start new services fast with Go, Java 25, and Rust frameworks, explicit state-machine durable workflows, and shared UI kits &mdash; or plug existing services in with Go, Java, Rust, TypeScript, Laravel, and Python SDKs.</p>
                         </div>
                     </div>
                     <div class="flex items-start gap-3.5">
@@ -745,13 +745,16 @@ reply<span class="sh-kwi">.</span><span class="sh-fni">code</span>(<span class="
                         Go, Java 25, and Rust &mdash; One Shared Way to Build
                     </h2>
                     <p class="text-gray-600 mb-5 leading-relaxed">
-                        Starting a new service? Pick Go, Java, or Rust and get atomic use cases, checked SQL, OpenAPI &amp; MCP endpoints, background jobs, and shared UI kits ready on day one &mdash; all tested against the same contract.
+                        Starting a new service? Pick Go, Java, or Rust and get atomic use cases, checked SQL, durable state-machine workflows, OpenAPI &amp; MCP endpoints, background jobs, and shared UI kits ready on day one &mdash; all tested against the same contract.
                     </p>
                     <div class="flex flex-wrap items-center gap-3 mb-4">
                         <a href="https://docs.flowcatalyst.tech/framework/" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
                             Framework Docs
                         </a>
-                        <a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="border border-primary text-primary px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors">
+                        <a href="https://docs.flowcatalyst.tech/framework/core/workflows/" class="border border-primary text-primary px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-colors">
+                            Durable Workflows
+                        </a>
+                        <a href="https://docs.flowcatalyst.tech/ui-kit-gallery/index.html" class="border border-gray-300 text-gray-700 px-5 py-2.5 rounded-lg text-sm font-medium hover:border-primary hover:text-primary transition-colors">
                             UI Kit Gallery
                         </a>
                     </div>
@@ -763,16 +766,51 @@ reply<span class="sh-kwi">.</span><span class="sh-fni">code</span>(<span class="
                 <div class="lg:col-span-7 grid sm:grid-cols-3 gap-4">
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Go 1.27</div>
-                        <p class="text-sm text-gray-600">Standard-library first with <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, compile-time guardrails, and server-rendered UI.</p>
+                        <p class="text-sm text-gray-600">Standard-library first with <code class="bg-gray-100 px-1 rounded">fw new</code> scaffolding, durable workflows, compile-time guardrails, and server-rendered UI.</p>
                     </div>
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Java 25</div>
-                        <p class="text-sm text-gray-600">Clean linear startup on virtual threads, strict compile-time safety, JTE UI, and fast zero-Docker Postgres tests.</p>
+                        <p class="text-sm text-gray-600">Clean linear startup on virtual threads, durable workflows for services and JVM Functions, strict compile-time safety, and zero-Docker Postgres tests.</p>
                     </div>
                     <div class="bg-white p-5 rounded-xl border">
                         <div class="font-mono text-sm text-primary font-semibold mb-1.5">Rust</div>
-                        <p class="text-sm text-gray-600">Same contracts across <code class="bg-gray-100 px-1 rounded">fw-*</code> crates, with type-safe use cases and compile-time checked SQL.</p>
+                        <p class="text-sm text-gray-600">Same contracts across <code class="bg-gray-100 px-1 rounded">fw-*</code> crates, with type-safe use cases, durable workflows, and compile-time checked SQL.</p>
                     </div>
+                </div>
+            </div>
+
+            <!-- Durable Workflows Showcase -->
+            <div class="mt-12 pt-10 border-t grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <div class="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">Durable workflows &middot; Explicit state machines</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                        Multi-Day Business Processes Without Replay Footguns
+                    </h3>
+                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">
+                        FlowCatalyst models long-lived approvals, escalations, and retries as <strong>explicit finite state machines</strong> rather than step-replay functions &mdash; eliminating history-corruption bugs across deploys, supporting cyclic loops natively, and running directly on PostgreSQL and FlowCatalyst dispatch jobs.
+                    </p>
+                    <ul class="space-y-2 text-sm text-gray-700 mb-5">
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-800 font-bold">&check;</span>
+                            <span><strong>Safe for teams &amp; AI agents:</strong> graphs validate at registration and enforce transactional (<code class="bg-gray-100 px-1 rounded">TxState</code>) vs. external (<code class="bg-gray-100 px-1 rounded">ExternalState</code>) boundaries.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-800 font-bold">&check;</span>
+                            <span><strong>Live Mermaid diagrams from code:</strong> deterministic <code class="bg-gray-100 px-1 rounded">stateDiagram-v2</code> graphs sync to the platform and highlight active runs in the operator console.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-800 font-bold">&check;</span>
+                            <span><strong>Services &amp; JVM Functions:</strong> runs identically across Go, Java 25 (services and standalone JVM Functions), and Rust.</span>
+                        </li>
+                    </ul>
+                    <a href="https://docs.flowcatalyst.tech/framework/core/workflows/" class="text-sm text-primary font-medium hover:underline">
+                        Read the durable workflows guide &amp; examples &rarr;
+                    </a>
+                </div>
+                <div class="lg:col-span-7">
+                    <figure class="bg-white p-2 rounded-xl border shadow-sm">
+                        <img src="workflows-ui.png" alt="FlowCatalyst Admin Workflows Inspector with live-highlighted Mermaid stateDiagram-v2, active waits, transition history, audited actions, and live SSE business milestone stepper" class="w-full h-auto rounded-lg" loading="lazy">
+                    </figure>
                 </div>
             </div>
         </div>
